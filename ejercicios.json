@@ -50,6 +50,303 @@
           "una pizza"
         ],
         "respuesta": 3
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'libro': '_____ libro'",
+        "opciones": [
+          "el",
+          "las",
+          "la",
+          "los"
+        ],
+        "respuesta": 0,
+        "explicacion": "'libro' es masculino singular, por eso corresponde 'el libro'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'mesa': '_____ mesa'",
+        "opciones": [
+          "los",
+          "el",
+          "la",
+          "las"
+        ],
+        "respuesta": 2,
+        "explicacion": "'mesa' es femenino singular, por eso corresponde 'la mesa'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'cuadernos': '_____ cuadernos'",
+        "opciones": [
+          "los",
+          "el",
+          "las",
+          "la"
+        ],
+        "respuesta": 0,
+        "explicacion": "'cuadernos' es masculino plural, por eso corresponde 'los cuadernos'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'ventanas': '_____ ventanas'",
+        "opciones": [
+          "los",
+          "la",
+          "las",
+          "el"
+        ],
+        "respuesta": 2,
+        "explicacion": "'ventanas' es femenino plural, por eso corresponde 'las ventanas'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'problema': '_____ problema'",
+        "opciones": [
+          "las",
+          "el",
+          "los",
+          "la"
+        ],
+        "respuesta": 1,
+        "explicacion": "'problema' es masculino singular (aunque termine en -a), por eso corresponde 'el problema'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'mapa': '_____ mapa'",
+        "opciones": [
+          "el",
+          "las",
+          "la",
+          "los"
+        ],
+        "respuesta": 0,
+        "explicacion": "'mapa' es masculino singular (excepción terminada en -a), por eso corresponde 'el mapa'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'mano': '_____ mano'",
+        "opciones": [
+          "las",
+          "el",
+          "los",
+          "la"
+        ],
+        "respuesta": 3,
+        "explicacion": "'mano' es femenino singular (excepción terminada en -o), por eso corresponde 'la mano'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'ciudad': '_____ ciudad'",
+        "opciones": [
+          "el",
+          "la",
+          "las",
+          "los"
+        ],
+        "respuesta": 1,
+        "explicacion": "'ciudad' es femenino singular (terminado en -dad), por eso corresponde 'la ciudad'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'canción': '_____ canción'",
+        "opciones": [
+          "la",
+          "los",
+          "el",
+          "las"
+        ],
+        "respuesta": 0,
+        "explicacion": "'canción' es femenino singular (terminado en -ción), por eso corresponde 'la canción'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'agua': '_____ agua'",
+        "opciones": [
+          "las",
+          "los",
+          "la",
+          "el"
+        ],
+        "respuesta": 3,
+        "explicacion": "'agua' es femenino singular que usa 'el' por empezar con 'a' tónica, por eso corresponde 'el agua'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'árboles': '_____ árboles'",
+        "opciones": [
+          "las",
+          "el",
+          "la",
+          "los"
+        ],
+        "respuesta": 3,
+        "explicacion": "'árboles' es masculino plural, por eso corresponde 'los árboles'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'flores': '_____ flores'",
+        "opciones": [
+          "el",
+          "los",
+          "la",
+          "las"
+        ],
+        "respuesta": 3,
+        "explicacion": "'flores' es femenino plural, por eso corresponde 'las flores'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'día': '_____ día'",
+        "opciones": [
+          "las",
+          "los",
+          "la",
+          "el"
+        ],
+        "respuesta": 3,
+        "explicacion": "'día' es masculino singular (excepción terminada en -a), por eso corresponde 'el día'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'noche': '_____ noche'",
+        "opciones": [
+          "el",
+          "la",
+          "los",
+          "las"
+        ],
+        "respuesta": 1,
+        "explicacion": "'noche' es femenino singular, por eso corresponde 'la noche'."
+      },
+      {
+        "pregunta": "Elige el artículo correcto para 'relojes': '_____ relojes'",
+        "opciones": [
+          "el",
+          "los",
+          "la",
+          "las"
+        ],
+        "respuesta": 1,
+        "explicacion": "'relojes' es masculino plural, por eso corresponde 'los relojes'."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'Mi hermana _____ médica en un hospital.'",
+        "opciones": [
+          "son",
+          "está",
+          "están",
+          "es"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'ser' para profesiones."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'Nosotros _____ muy cansados después del viaje.'",
+        "opciones": [
+          "están",
+          "somos",
+          "son",
+          "estamos"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'estar' para estados físicos o emocionales temporales."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'La reunión _____ a las diez de la mañana.'",
+        "opciones": [
+          "está",
+          "son",
+          "están",
+          "es"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'ser' para indicar la hora o cuándo ocurre un evento."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'El museo _____ cerca de la plaza principal.'",
+        "opciones": [
+          "están",
+          "es",
+          "son",
+          "está"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'estar' para ubicación física de lugares o personas."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'Estos zapatos _____ de cuero italiano.'",
+        "opciones": [
+          "son",
+          "es",
+          "está",
+          "están"
+        ],
+        "respuesta": 0,
+        "explicacion": "Usamos 'ser' para indicar material u origen."
+      },
+      {
+        "pregunta": "Completa con ser o estar: '¿Cómo _____ tú hoy?'",
+        "opciones": [
+          "estás",
+          "está",
+          "es",
+          "eres"
+        ],
+        "respuesta": 0,
+        "explicacion": "Usamos 'estar' para preguntar por el estado de ánimo o salud."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'La sopa _____ demasiado caliente.'",
+        "opciones": [
+          "son",
+          "está",
+          "están",
+          "es"
+        ],
+        "respuesta": 1,
+        "explicacion": "Usamos 'estar' para condiciones momentáneas como la temperatura."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'Ellos _____ de Colombia.'",
+        "opciones": [
+          "está",
+          "son",
+          "están",
+          "es"
+        ],
+        "respuesta": 1,
+        "explicacion": "Usamos 'ser' para indicar nacionalidad u origen."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'Hoy _____ lunes.'",
+        "opciones": [
+          "está",
+          "son",
+          "es",
+          "están"
+        ],
+        "respuesta": 2,
+        "explicacion": "Usamos 'ser' para días de la semana y fechas."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'Las llaves _____ encima de la mesa.'",
+        "opciones": [
+          "son",
+          "está",
+          "están",
+          "es"
+        ],
+        "respuesta": 2,
+        "explicacion": "Usamos 'estar' para la ubicación de objetos."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'Tu amigo _____ muy simpático y amable.'",
+        "opciones": [
+          "es",
+          "está",
+          "son",
+          "están"
+        ],
+        "respuesta": 0,
+        "explicacion": "Usamos 'ser' para rasgos permanentes de personalidad."
+      },
+      {
+        "pregunta": "Completa con ser o estar: 'La puerta _____ abierta ahora mismo.'",
+        "opciones": [
+          "es",
+          "está",
+          "son",
+          "están"
+        ],
+        "respuesta": 1,
+        "explicacion": "Usamos 'estar' para el resultado de una acción o estado actual."
       }
     ],
     "vocabulario": [
@@ -102,6 +399,226 @@
           "sorpresa"
         ],
         "respuesta": 0
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'grande'?",
+        "opciones": [
+          "rápido",
+          "alto",
+          "pequeño",
+          "largo"
+        ],
+        "respuesta": 2,
+        "explicacion": "El opuesto de 'grande' es 'pequeño'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'rápido'?",
+        "opciones": [
+          "suave",
+          "fuerte",
+          "corto",
+          "lento"
+        ],
+        "respuesta": 3,
+        "explicacion": "El opuesto de 'rápido' es 'lento'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'caliente'?",
+        "opciones": [
+          "dulce",
+          "frío",
+          "duro",
+          "seco"
+        ],
+        "respuesta": 1,
+        "explicacion": "El opuesto de 'caliente' es 'frío'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'feliz'?",
+        "opciones": [
+          "triste",
+          "serio",
+          "cansado",
+          "tranquilo"
+        ],
+        "respuesta": 0,
+        "explicacion": "El opuesto de 'feliz' es 'triste'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'fácil'?",
+        "opciones": [
+          "claro",
+          "nuevo",
+          "simple",
+          "difícil"
+        ],
+        "respuesta": 3,
+        "explicacion": "El opuesto de 'fácil' es 'difícil'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'lleno'?",
+        "opciones": [
+          "ancho",
+          "abierto",
+          "limpio",
+          "vacío"
+        ],
+        "respuesta": 3,
+        "explicacion": "El opuesto de 'lleno' es 'vacío'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'limpio'?",
+        "opciones": [
+          "frío",
+          "sucio",
+          "oscuro",
+          "viejo"
+        ],
+        "respuesta": 1,
+        "explicacion": "El opuesto de 'limpio' es 'sucio'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'temprano'?",
+        "opciones": [
+          "tarde",
+          "lejos",
+          "siempre",
+          "pronto"
+        ],
+        "respuesta": 0,
+        "explicacion": "El opuesto de 'temprano' es 'tarde'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'cerca'?",
+        "opciones": [
+          "dentro",
+          "arriba",
+          "aquí",
+          "lejos"
+        ],
+        "respuesta": 3,
+        "explicacion": "El opuesto de 'cerca' es 'lejos'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'nuevo'?",
+        "opciones": [
+          "moderno",
+          "caro",
+          "viejo",
+          "grande"
+        ],
+        "respuesta": 2,
+        "explicacion": "El opuesto de 'nuevo' es 'viejo'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'caro'?",
+        "opciones": [
+          "corto",
+          "bajo",
+          "barato",
+          "pobre"
+        ],
+        "respuesta": 2,
+        "explicacion": "El opuesto de 'caro' es 'barato'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'claro'?",
+        "opciones": [
+          "oscuro",
+          "fino",
+          "suave",
+          "blanco"
+        ],
+        "respuesta": 0,
+        "explicacion": "El opuesto de 'claro' es 'oscuro'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'subir'?",
+        "opciones": [
+          "saltar",
+          "entrar",
+          "bajar",
+          "correr"
+        ],
+        "respuesta": 2,
+        "explicacion": "El opuesto de 'subir' es 'bajar'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'abrir'?",
+        "opciones": [
+          "tocar",
+          "mover",
+          "cerrar",
+          "romper"
+        ],
+        "respuesta": 2,
+        "explicacion": "El opuesto de 'abrir' es 'cerrar'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'empezar'?",
+        "opciones": [
+          "esperar",
+          "volver",
+          "seguir",
+          "terminar"
+        ],
+        "respuesta": 3,
+        "explicacion": "El opuesto de 'empezar' es 'terminar'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'comprar'?",
+        "opciones": [
+          "vender",
+          "pagar",
+          "buscar",
+          "pedir"
+        ],
+        "respuesta": 0,
+        "explicacion": "El opuesto de 'comprar' es 'vender'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'ganar'?",
+        "opciones": [
+          "llevar",
+          "jugar",
+          "traer",
+          "perder"
+        ],
+        "respuesta": 3,
+        "explicacion": "El opuesto de 'ganar' es 'perder'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'entrar'?",
+        "opciones": [
+          "quedar",
+          "pasar",
+          "llegar",
+          "salir"
+        ],
+        "respuesta": 3,
+        "explicacion": "El opuesto de 'entrar' es 'salir'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'encender'?",
+        "opciones": [
+          "mirar",
+          "apagar",
+          "quemar",
+          "prender"
+        ],
+        "respuesta": 1,
+        "explicacion": "El opuesto de 'encender' es 'apagar'."
+      },
+      {
+        "pregunta": "¿Cuál es el antónimo (opuesto) de 'recordar'?",
+        "opciones": [
+          "pensar",
+          "entender",
+          "olvidar",
+          "saber"
+        ],
+        "respuesta": 2,
+        "explicacion": "El opuesto de 'recordar' es 'olvidar'."
       }
     ],
     "verbos": [
@@ -154,6 +671,1326 @@
           "hablamos"
         ],
         "respuesta": 3
+      },
+      {
+        "pregunta": "Completa en presente (hablar): 'Yo _____ español todos los días.'",
+        "opciones": [
+          "hablo",
+          "habla",
+          "hablan",
+          "hablamos"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'hablar' se conjuga 'hablo'."
+      },
+      {
+        "pregunta": "Completa en presente (hablar): 'Tú _____ español todos los días.'",
+        "opciones": [
+          "hablamos",
+          "habla",
+          "hablas",
+          "hablo"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'hablar' se conjuga 'hablas'."
+      },
+      {
+        "pregunta": "Completa en presente (hablar): 'Ella _____ español todos los días.'",
+        "opciones": [
+          "hablan",
+          "hablamos",
+          "habla",
+          "hablas"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'hablar' se conjuga 'habla'."
+      },
+      {
+        "pregunta": "Completa en presente (hablar): 'Nosotros _____ español todos los días.'",
+        "opciones": [
+          "hablamos",
+          "hablo",
+          "hablan",
+          "hablas"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'hablar' se conjuga 'hablamos'."
+      },
+      {
+        "pregunta": "Completa en presente (hablar): 'Ellos _____ español todos los días.'",
+        "opciones": [
+          "habla",
+          "hablas",
+          "hablan",
+          "hablo"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'hablar' se conjuga 'hablan'."
+      },
+      {
+        "pregunta": "Completa en presente (estudiar): 'Yo _____ para el examen.'",
+        "opciones": [
+          "estudia",
+          "estudian",
+          "estudio",
+          "estudias"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'estudiar' se conjuga 'estudio'."
+      },
+      {
+        "pregunta": "Completa en presente (estudiar): 'Tú _____ para el examen.'",
+        "opciones": [
+          "estudia",
+          "estudian",
+          "estudio",
+          "estudias"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'estudiar' se conjuga 'estudias'."
+      },
+      {
+        "pregunta": "Completa en presente (estudiar): 'Ella _____ para el examen.'",
+        "opciones": [
+          "estudia",
+          "estudian",
+          "estudiamos",
+          "estudias"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'estudiar' se conjuga 'estudia'."
+      },
+      {
+        "pregunta": "Completa en presente (estudiar): 'Nosotros _____ para el examen.'",
+        "opciones": [
+          "estudio",
+          "estudia",
+          "estudias",
+          "estudiamos"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'estudiar' se conjuga 'estudiamos'."
+      },
+      {
+        "pregunta": "Completa en presente (estudiar): 'Ellos _____ para el examen.'",
+        "opciones": [
+          "estudia",
+          "estudian",
+          "estudiamos",
+          "estudio"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'estudiar' se conjuga 'estudian'."
+      },
+      {
+        "pregunta": "Completa en presente (trabajar): 'Yo _____ en una oficina moderna.'",
+        "opciones": [
+          "trabajo",
+          "trabaja",
+          "trabajamos",
+          "trabajas"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'trabajar' se conjuga 'trabajo'."
+      },
+      {
+        "pregunta": "Completa en presente (trabajar): 'Tú _____ en una oficina moderna.'",
+        "opciones": [
+          "trabajas",
+          "trabajo",
+          "trabajan",
+          "trabaja"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'trabajar' se conjuga 'trabajas'."
+      },
+      {
+        "pregunta": "Completa en presente (trabajar): 'Ella _____ en una oficina moderna.'",
+        "opciones": [
+          "trabajas",
+          "trabaja",
+          "trabajamos",
+          "trabajo"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'trabajar' se conjuga 'trabaja'."
+      },
+      {
+        "pregunta": "Completa en presente (trabajar): 'Nosotros _____ en una oficina moderna.'",
+        "opciones": [
+          "trabajas",
+          "trabajamos",
+          "trabaja",
+          "trabajan"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'trabajar' se conjuga 'trabajamos'."
+      },
+      {
+        "pregunta": "Completa en presente (trabajar): 'Ellos _____ en una oficina moderna.'",
+        "opciones": [
+          "trabajan",
+          "trabajo",
+          "trabajas",
+          "trabajamos"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'trabajar' se conjuga 'trabajan'."
+      },
+      {
+        "pregunta": "Completa en presente (caminar): 'Yo _____ por el parque cada mañana.'",
+        "opciones": [
+          "camino",
+          "caminamos",
+          "camina",
+          "caminas"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'caminar' se conjuga 'camino'."
+      },
+      {
+        "pregunta": "Completa en presente (caminar): 'Tú _____ por el parque cada mañana.'",
+        "opciones": [
+          "caminamos",
+          "caminan",
+          "caminas",
+          "camina"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'caminar' se conjuga 'caminas'."
+      },
+      {
+        "pregunta": "Completa en presente (caminar): 'Ella _____ por el parque cada mañana.'",
+        "opciones": [
+          "caminas",
+          "camina",
+          "caminamos",
+          "camino"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'caminar' se conjuga 'camina'."
+      },
+      {
+        "pregunta": "Completa en presente (caminar): 'Nosotros _____ por el parque cada mañana.'",
+        "opciones": [
+          "caminan",
+          "caminamos",
+          "camina",
+          "camino"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'caminar' se conjuga 'caminamos'."
+      },
+      {
+        "pregunta": "Completa en presente (caminar): 'Ellos _____ por el parque cada mañana.'",
+        "opciones": [
+          "camina",
+          "caminamos",
+          "caminas",
+          "caminan"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'caminar' se conjuga 'caminan'."
+      },
+      {
+        "pregunta": "Completa en presente (cocinar): 'Yo _____ una cena deliciosa.'",
+        "opciones": [
+          "cocino",
+          "cocinan",
+          "cocinas",
+          "cocinamos"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'cocinar' se conjuga 'cocino'."
+      },
+      {
+        "pregunta": "Completa en presente (cocinar): 'Tú _____ una cena deliciosa.'",
+        "opciones": [
+          "cocinamos",
+          "cocinas",
+          "cocinan",
+          "cocino"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'cocinar' se conjuga 'cocinas'."
+      },
+      {
+        "pregunta": "Completa en presente (cocinar): 'Ella _____ una cena deliciosa.'",
+        "opciones": [
+          "cocinan",
+          "cocinamos",
+          "cocina",
+          "cocino"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'cocinar' se conjuga 'cocina'."
+      },
+      {
+        "pregunta": "Completa en presente (cocinar): 'Nosotros _____ una cena deliciosa.'",
+        "opciones": [
+          "cocinan",
+          "cocinamos",
+          "cocina",
+          "cocino"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'cocinar' se conjuga 'cocinamos'."
+      },
+      {
+        "pregunta": "Completa en presente (cocinar): 'Ellos _____ una cena deliciosa.'",
+        "opciones": [
+          "cocino",
+          "cocinamos",
+          "cocina",
+          "cocinan"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'cocinar' se conjuga 'cocinan'."
+      },
+      {
+        "pregunta": "Completa en presente (escuchar): 'Yo _____ música en español.'",
+        "opciones": [
+          "escuchamos",
+          "escuchan",
+          "escucha",
+          "escucho"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'escuchar' se conjuga 'escucho'."
+      },
+      {
+        "pregunta": "Completa en presente (escuchar): 'Tú _____ música en español.'",
+        "opciones": [
+          "escucha",
+          "escuchas",
+          "escucho",
+          "escuchan"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'escuchar' se conjuga 'escuchas'."
+      },
+      {
+        "pregunta": "Completa en presente (escuchar): 'Ella _____ música en español.'",
+        "opciones": [
+          "escuchas",
+          "escucha",
+          "escucho",
+          "escuchamos"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'escuchar' se conjuga 'escucha'."
+      },
+      {
+        "pregunta": "Completa en presente (escuchar): 'Nosotros _____ música en español.'",
+        "opciones": [
+          "escucho",
+          "escuchamos",
+          "escuchas",
+          "escucha"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'escuchar' se conjuga 'escuchamos'."
+      },
+      {
+        "pregunta": "Completa en presente (escuchar): 'Ellos _____ música en español.'",
+        "opciones": [
+          "escuchamos",
+          "escuchas",
+          "escucha",
+          "escuchan"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'escuchar' se conjuga 'escuchan'."
+      },
+      {
+        "pregunta": "Completa en presente (comprar): 'Yo _____ fruta fresca en el mercado.'",
+        "opciones": [
+          "compra",
+          "compro",
+          "compran",
+          "compramos"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'comprar' se conjuga 'compro'."
+      },
+      {
+        "pregunta": "Completa en presente (comprar): 'Tú _____ fruta fresca en el mercado.'",
+        "opciones": [
+          "compramos",
+          "compras",
+          "compro",
+          "compra"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'comprar' se conjuga 'compras'."
+      },
+      {
+        "pregunta": "Completa en presente (comprar): 'Ella _____ fruta fresca en el mercado.'",
+        "opciones": [
+          "compra",
+          "compramos",
+          "compran",
+          "compro"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'comprar' se conjuga 'compra'."
+      },
+      {
+        "pregunta": "Completa en presente (comprar): 'Nosotros _____ fruta fresca en el mercado.'",
+        "opciones": [
+          "compro",
+          "compra",
+          "compramos",
+          "compras"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'comprar' se conjuga 'compramos'."
+      },
+      {
+        "pregunta": "Completa en presente (comprar): 'Ellos _____ fruta fresca en el mercado.'",
+        "opciones": [
+          "compran",
+          "compra",
+          "compro",
+          "compramos"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'comprar' se conjuga 'compran'."
+      },
+      {
+        "pregunta": "Completa en presente (viajar): 'Yo _____ a la playa en verano.'",
+        "opciones": [
+          "viaja",
+          "viajo",
+          "viajamos",
+          "viajas"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'viajar' se conjuga 'viajo'."
+      },
+      {
+        "pregunta": "Completa en presente (viajar): 'Tú _____ a la playa en verano.'",
+        "opciones": [
+          "viajo",
+          "viajan",
+          "viajas",
+          "viaja"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'viajar' se conjuga 'viajas'."
+      },
+      {
+        "pregunta": "Completa en presente (viajar): 'Ella _____ a la playa en verano.'",
+        "opciones": [
+          "viajo",
+          "viaja",
+          "viajas",
+          "viajamos"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'viajar' se conjuga 'viaja'."
+      },
+      {
+        "pregunta": "Completa en presente (viajar): 'Nosotros _____ a la playa en verano.'",
+        "opciones": [
+          "viaja",
+          "viajamos",
+          "viajas",
+          "viajan"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'viajar' se conjuga 'viajamos'."
+      },
+      {
+        "pregunta": "Completa en presente (viajar): 'Ellos _____ a la playa en verano.'",
+        "opciones": [
+          "viajan",
+          "viaja",
+          "viajas",
+          "viajamos"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'viajar' se conjuga 'viajan'."
+      },
+      {
+        "pregunta": "Completa en presente (comer): 'Yo _____ ensalada al mediodía.'",
+        "opciones": [
+          "comes",
+          "comen",
+          "come",
+          "como"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'comer' se conjuga 'como'."
+      },
+      {
+        "pregunta": "Completa en presente (comer): 'Tú _____ ensalada al mediodía.'",
+        "opciones": [
+          "comemos",
+          "como",
+          "come",
+          "comes"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'comer' se conjuga 'comes'."
+      },
+      {
+        "pregunta": "Completa en presente (comer): 'Ella _____ ensalada al mediodía.'",
+        "opciones": [
+          "comen",
+          "come",
+          "comemos",
+          "comes"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'comer' se conjuga 'come'."
+      },
+      {
+        "pregunta": "Completa en presente (comer): 'Nosotros _____ ensalada al mediodía.'",
+        "opciones": [
+          "comes",
+          "comemos",
+          "comen",
+          "como"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'comer' se conjuga 'comemos'."
+      },
+      {
+        "pregunta": "Completa en presente (comer): 'Ellos _____ ensalada al mediodía.'",
+        "opciones": [
+          "comemos",
+          "come",
+          "comen",
+          "comes"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'comer' se conjuga 'comen'."
+      },
+      {
+        "pregunta": "Completa en presente (beber): 'Yo _____ mucha agua durante el día.'",
+        "opciones": [
+          "bebe",
+          "beben",
+          "bebo",
+          "bebemos"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'beber' se conjuga 'bebo'."
+      },
+      {
+        "pregunta": "Completa en presente (beber): 'Tú _____ mucha agua durante el día.'",
+        "opciones": [
+          "bebe",
+          "beben",
+          "bebo",
+          "bebes"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'beber' se conjuga 'bebes'."
+      },
+      {
+        "pregunta": "Completa en presente (beber): 'Ella _____ mucha agua durante el día.'",
+        "opciones": [
+          "bebo",
+          "bebe",
+          "beben",
+          "bebemos"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'beber' se conjuga 'bebe'."
+      },
+      {
+        "pregunta": "Completa en presente (beber): 'Nosotros _____ mucha agua durante el día.'",
+        "opciones": [
+          "bebemos",
+          "bebes",
+          "bebo",
+          "beben"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'beber' se conjuga 'bebemos'."
+      },
+      {
+        "pregunta": "Completa en presente (beber): 'Ellos _____ mucha agua durante el día.'",
+        "opciones": [
+          "bebe",
+          "bebes",
+          "bebemos",
+          "beben"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'beber' se conjuga 'beben'."
+      },
+      {
+        "pregunta": "Completa en presente (leer): 'Yo _____ un libro muy interesante.'",
+        "opciones": [
+          "leo",
+          "leen",
+          "lee",
+          "lees"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'leer' se conjuga 'leo'."
+      },
+      {
+        "pregunta": "Completa en presente (leer): 'Tú _____ un libro muy interesante.'",
+        "opciones": [
+          "leemos",
+          "lees",
+          "lee",
+          "leen"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'leer' se conjuga 'lees'."
+      },
+      {
+        "pregunta": "Completa en presente (leer): 'Ella _____ un libro muy interesante.'",
+        "opciones": [
+          "lees",
+          "leemos",
+          "leen",
+          "lee"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'leer' se conjuga 'lee'."
+      },
+      {
+        "pregunta": "Completa en presente (leer): 'Nosotros _____ un libro muy interesante.'",
+        "opciones": [
+          "lees",
+          "leen",
+          "leo",
+          "leemos"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'leer' se conjuga 'leemos'."
+      },
+      {
+        "pregunta": "Completa en presente (leer): 'Ellos _____ un libro muy interesante.'",
+        "opciones": [
+          "leemos",
+          "leo",
+          "leen",
+          "lees"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'leer' se conjuga 'leen'."
+      },
+      {
+        "pregunta": "Completa en presente (aprender): 'Yo _____ palabras nuevas cada semana.'",
+        "opciones": [
+          "aprendes",
+          "aprenden",
+          "aprendemos",
+          "aprendo"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'aprender' se conjuga 'aprendo'."
+      },
+      {
+        "pregunta": "Completa en presente (aprender): 'Tú _____ palabras nuevas cada semana.'",
+        "opciones": [
+          "aprenden",
+          "aprende",
+          "aprendo",
+          "aprendes"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'aprender' se conjuga 'aprendes'."
+      },
+      {
+        "pregunta": "Completa en presente (aprender): 'Ella _____ palabras nuevas cada semana.'",
+        "opciones": [
+          "aprendo",
+          "aprendes",
+          "aprende",
+          "aprendemos"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'aprender' se conjuga 'aprende'."
+      },
+      {
+        "pregunta": "Completa en presente (aprender): 'Nosotros _____ palabras nuevas cada semana.'",
+        "opciones": [
+          "aprendemos",
+          "aprende",
+          "aprenden",
+          "aprendo"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'aprender' se conjuga 'aprendemos'."
+      },
+      {
+        "pregunta": "Completa en presente (aprender): 'Ellos _____ palabras nuevas cada semana.'",
+        "opciones": [
+          "aprendemos",
+          "aprenden",
+          "aprende",
+          "aprendes"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'aprender' se conjuga 'aprenden'."
+      },
+      {
+        "pregunta": "Completa en presente (correr): 'Yo _____ cinco kilómetros los sábados.'",
+        "opciones": [
+          "corro",
+          "corren",
+          "corres",
+          "corremos"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'correr' se conjuga 'corro'."
+      },
+      {
+        "pregunta": "Completa en presente (correr): 'Tú _____ cinco kilómetros los sábados.'",
+        "opciones": [
+          "corremos",
+          "corro",
+          "corres",
+          "corren"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'correr' se conjuga 'corres'."
+      },
+      {
+        "pregunta": "Completa en presente (correr): 'Ella _____ cinco kilómetros los sábados.'",
+        "opciones": [
+          "corre",
+          "corro",
+          "corren",
+          "corres"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'correr' se conjuga 'corre'."
+      },
+      {
+        "pregunta": "Completa en presente (correr): 'Nosotros _____ cinco kilómetros los sábados.'",
+        "opciones": [
+          "corren",
+          "corremos",
+          "corro",
+          "corre"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'correr' se conjuga 'corremos'."
+      },
+      {
+        "pregunta": "Completa en presente (correr): 'Ellos _____ cinco kilómetros los sábados.'",
+        "opciones": [
+          "corro",
+          "corremos",
+          "corres",
+          "corren"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'correr' se conjuga 'corren'."
+      },
+      {
+        "pregunta": "Completa en presente (vivir): 'Yo _____ cerca del centro.'",
+        "opciones": [
+          "viven",
+          "vive",
+          "vivo",
+          "vivimos"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'vivir' se conjuga 'vivo'."
+      },
+      {
+        "pregunta": "Completa en presente (vivir): 'Tú _____ cerca del centro.'",
+        "opciones": [
+          "vive",
+          "vives",
+          "vivimos",
+          "viven"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'vivir' se conjuga 'vives'."
+      },
+      {
+        "pregunta": "Completa en presente (vivir): 'Ella _____ cerca del centro.'",
+        "opciones": [
+          "vivimos",
+          "vivo",
+          "vives",
+          "vive"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'vivir' se conjuga 'vive'."
+      },
+      {
+        "pregunta": "Completa en presente (vivir): 'Nosotros _____ cerca del centro.'",
+        "opciones": [
+          "vivo",
+          "vives",
+          "vivimos",
+          "vive"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'vivir' se conjuga 'vivimos'."
+      },
+      {
+        "pregunta": "Completa en presente (vivir): 'Ellos _____ cerca del centro.'",
+        "opciones": [
+          "vivimos",
+          "viven",
+          "vivo",
+          "vive"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'vivir' se conjuga 'viven'."
+      },
+      {
+        "pregunta": "Completa en presente (escribir): 'Yo _____ mensajes a la familia.'",
+        "opciones": [
+          "escribo",
+          "escribimos",
+          "escribe",
+          "escribes"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'escribir' se conjuga 'escribo'."
+      },
+      {
+        "pregunta": "Completa en presente (escribir): 'Tú _____ mensajes a la familia.'",
+        "opciones": [
+          "escribo",
+          "escribes",
+          "escribimos",
+          "escriben"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'escribir' se conjuga 'escribes'."
+      },
+      {
+        "pregunta": "Completa en presente (escribir): 'Ella _____ mensajes a la familia.'",
+        "opciones": [
+          "escribimos",
+          "escribo",
+          "escriben",
+          "escribe"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'escribir' se conjuga 'escribe'."
+      },
+      {
+        "pregunta": "Completa en presente (escribir): 'Nosotros _____ mensajes a la familia.'",
+        "opciones": [
+          "escribes",
+          "escribimos",
+          "escribo",
+          "escriben"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'escribir' se conjuga 'escribimos'."
+      },
+      {
+        "pregunta": "Completa en presente (escribir): 'Ellos _____ mensajes a la familia.'",
+        "opciones": [
+          "escribe",
+          "escribimos",
+          "escriben",
+          "escribo"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'escribir' se conjuga 'escriben'."
+      },
+      {
+        "pregunta": "Completa en presente (abrir): 'Yo _____ las ventanas por la mañana.'",
+        "opciones": [
+          "abre",
+          "abrimos",
+          "abres",
+          "abro"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'abrir' se conjuga 'abro'."
+      },
+      {
+        "pregunta": "Completa en presente (abrir): 'Tú _____ las ventanas por la mañana.'",
+        "opciones": [
+          "abres",
+          "abre",
+          "abro",
+          "abrimos"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'abrir' se conjuga 'abres'."
+      },
+      {
+        "pregunta": "Completa en presente (abrir): 'Ella _____ las ventanas por la mañana.'",
+        "opciones": [
+          "abro",
+          "abren",
+          "abres",
+          "abre"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'abrir' se conjuga 'abre'."
+      },
+      {
+        "pregunta": "Completa en presente (abrir): 'Nosotros _____ las ventanas por la mañana.'",
+        "opciones": [
+          "abrimos",
+          "abro",
+          "abren",
+          "abres"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'abrir' se conjuga 'abrimos'."
+      },
+      {
+        "pregunta": "Completa en presente (abrir): 'Ellos _____ las ventanas por la mañana.'",
+        "opciones": [
+          "abrimos",
+          "abren",
+          "abro",
+          "abres"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'abrir' se conjuga 'abren'."
+      },
+      {
+        "pregunta": "Completa en presente (tener): 'Yo _____ muchas ganas de mejorar.'",
+        "opciones": [
+          "tengo",
+          "tienen",
+          "tenemos",
+          "tienes"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'tener' se conjuga 'tengo'."
+      },
+      {
+        "pregunta": "Completa en presente (tener): 'Tú _____ muchas ganas de mejorar.'",
+        "opciones": [
+          "tiene",
+          "tienes",
+          "tenemos",
+          "tengo"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'tener' se conjuga 'tienes'."
+      },
+      {
+        "pregunta": "Completa en presente (tener): 'Ella _____ muchas ganas de mejorar.'",
+        "opciones": [
+          "tienes",
+          "tenemos",
+          "tengo",
+          "tiene"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'tener' se conjuga 'tiene'."
+      },
+      {
+        "pregunta": "Completa en presente (tener): 'Nosotros _____ muchas ganas de mejorar.'",
+        "opciones": [
+          "tienes",
+          "tiene",
+          "tenemos",
+          "tengo"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'tener' se conjuga 'tenemos'."
+      },
+      {
+        "pregunta": "Completa en presente (tener): 'Ellos _____ muchas ganas de mejorar.'",
+        "opciones": [
+          "tienen",
+          "tiene",
+          "tenemos",
+          "tengo"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'tener' se conjuga 'tienen'."
+      },
+      {
+        "pregunta": "Completa en presente (hacer): 'Yo _____ la tarea después de cenar.'",
+        "opciones": [
+          "hago",
+          "hacemos",
+          "hace",
+          "haces"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'hacer' se conjuga 'hago'."
+      },
+      {
+        "pregunta": "Completa en presente (hacer): 'Tú _____ la tarea después de cenar.'",
+        "opciones": [
+          "haces",
+          "hace",
+          "hago",
+          "hacen"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'hacer' se conjuga 'haces'."
+      },
+      {
+        "pregunta": "Completa en presente (hacer): 'Ella _____ la tarea después de cenar.'",
+        "opciones": [
+          "haces",
+          "hago",
+          "hace",
+          "hacen"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'hacer' se conjuga 'hace'."
+      },
+      {
+        "pregunta": "Completa en presente (hacer): 'Nosotros _____ la tarea después de cenar.'",
+        "opciones": [
+          "hacemos",
+          "haces",
+          "hacen",
+          "hago"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'hacer' se conjuga 'hacemos'."
+      },
+      {
+        "pregunta": "Completa en presente (hacer): 'Ellos _____ la tarea después de cenar.'",
+        "opciones": [
+          "hago",
+          "hacen",
+          "hacemos",
+          "haces"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'hacer' se conjuga 'hacen'."
+      },
+      {
+        "pregunta": "Completa en presente (ir): 'Yo _____ al gimnasio los lunes.'",
+        "opciones": [
+          "voy",
+          "vas",
+          "va",
+          "van"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'ir' se conjuga 'voy'."
+      },
+      {
+        "pregunta": "Completa en presente (ir): 'Tú _____ al gimnasio los lunes.'",
+        "opciones": [
+          "va",
+          "van",
+          "voy",
+          "vas"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'ir' se conjuga 'vas'."
+      },
+      {
+        "pregunta": "Completa en presente (ir): 'Ella _____ al gimnasio los lunes.'",
+        "opciones": [
+          "voy",
+          "va",
+          "vas",
+          "van"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'ir' se conjuga 'va'."
+      },
+      {
+        "pregunta": "Completa en presente (ir): 'Nosotros _____ al gimnasio los lunes.'",
+        "opciones": [
+          "voy",
+          "vas",
+          "vamos",
+          "van"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'ir' se conjuga 'vamos'."
+      },
+      {
+        "pregunta": "Completa en presente (ir): 'Ellos _____ al gimnasio los lunes.'",
+        "opciones": [
+          "vas",
+          "van",
+          "voy",
+          "vamos"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'ir' se conjuga 'van'."
+      },
+      {
+        "pregunta": "Completa en presente (querer): 'Yo _____ visitar Madrid pronto.'",
+        "opciones": [
+          "quiero",
+          "queremos",
+          "quieres",
+          "quiere"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'querer' se conjuga 'quiero'."
+      },
+      {
+        "pregunta": "Completa en presente (querer): 'Tú _____ visitar Madrid pronto.'",
+        "opciones": [
+          "quiere",
+          "quieres",
+          "quiero",
+          "queremos"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'querer' se conjuga 'quieres'."
+      },
+      {
+        "pregunta": "Completa en presente (querer): 'Ella _____ visitar Madrid pronto.'",
+        "opciones": [
+          "quiere",
+          "queremos",
+          "quieres",
+          "quiero"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'querer' se conjuga 'quiere'."
+      },
+      {
+        "pregunta": "Completa en presente (querer): 'Nosotros _____ visitar Madrid pronto.'",
+        "opciones": [
+          "queremos",
+          "quiere",
+          "quiero",
+          "quieres"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'querer' se conjuga 'queremos'."
+      },
+      {
+        "pregunta": "Completa en presente (querer): 'Ellos _____ visitar Madrid pronto.'",
+        "opciones": [
+          "queremos",
+          "quieres",
+          "quieren",
+          "quiero"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'querer' se conjuga 'quieren'."
+      },
+      {
+        "pregunta": "Completa en presente (poder): 'Yo _____ entender la conversación.'",
+        "opciones": [
+          "puedo",
+          "podemos",
+          "puede",
+          "puedes"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'poder' se conjuga 'puedo'."
+      },
+      {
+        "pregunta": "Completa en presente (poder): 'Tú _____ entender la conversación.'",
+        "opciones": [
+          "pueden",
+          "puede",
+          "puedo",
+          "puedes"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'poder' se conjuga 'puedes'."
+      },
+      {
+        "pregunta": "Completa en presente (poder): 'Ella _____ entender la conversación.'",
+        "opciones": [
+          "puedo",
+          "pueden",
+          "puedes",
+          "puede"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'poder' se conjuga 'puede'."
+      },
+      {
+        "pregunta": "Completa en presente (poder): 'Nosotros _____ entender la conversación.'",
+        "opciones": [
+          "pueden",
+          "podemos",
+          "puedes",
+          "puede"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'poder' se conjuga 'podemos'."
+      },
+      {
+        "pregunta": "Completa en presente (poder): 'Ellos _____ entender la conversación.'",
+        "opciones": [
+          "pueden",
+          "podemos",
+          "puede",
+          "puedo"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'poder' se conjuga 'pueden'."
+      },
+      {
+        "pregunta": "Completa en presente (venir): 'Yo _____ a clase con puntualidad.'",
+        "opciones": [
+          "vienen",
+          "viene",
+          "vengo",
+          "vienes"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'venir' se conjuga 'vengo'."
+      },
+      {
+        "pregunta": "Completa en presente (venir): 'Tú _____ a clase con puntualidad.'",
+        "opciones": [
+          "vengo",
+          "venimos",
+          "vienen",
+          "vienes"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'venir' se conjuga 'vienes'."
+      },
+      {
+        "pregunta": "Completa en presente (venir): 'Ella _____ a clase con puntualidad.'",
+        "opciones": [
+          "vengo",
+          "venimos",
+          "viene",
+          "vienen"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'venir' se conjuga 'viene'."
+      },
+      {
+        "pregunta": "Completa en presente (venir): 'Nosotros _____ a clase con puntualidad.'",
+        "opciones": [
+          "vengo",
+          "venimos",
+          "viene",
+          "vienen"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'venir' se conjuga 'venimos'."
+      },
+      {
+        "pregunta": "Completa en presente (venir): 'Ellos _____ a clase con puntualidad.'",
+        "opciones": [
+          "vienes",
+          "viene",
+          "vengo",
+          "vienen"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'venir' se conjuga 'vienen'."
+      },
+      {
+        "pregunta": "Completa en presente (salir): 'Yo _____ con amigos los viernes.'",
+        "opciones": [
+          "salgo",
+          "sale",
+          "sales",
+          "salen"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'salir' se conjuga 'salgo'."
+      },
+      {
+        "pregunta": "Completa en presente (salir): 'Tú _____ con amigos los viernes.'",
+        "opciones": [
+          "salgo",
+          "salen",
+          "salimos",
+          "sales"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'salir' se conjuga 'sales'."
+      },
+      {
+        "pregunta": "Completa en presente (salir): 'Ella _____ con amigos los viernes.'",
+        "opciones": [
+          "salen",
+          "sale",
+          "salimos",
+          "sales"
+        ],
+        "respuesta": 1,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'salir' se conjuga 'sale'."
+      },
+      {
+        "pregunta": "Completa en presente (salir): 'Nosotros _____ con amigos los viernes.'",
+        "opciones": [
+          "sale",
+          "salgo",
+          "salen",
+          "salimos"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'salir' se conjuga 'salimos'."
+      },
+      {
+        "pregunta": "Completa en presente (salir): 'Ellos _____ con amigos los viernes.'",
+        "opciones": [
+          "salen",
+          "salgo",
+          "sale",
+          "salimos"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'salir' se conjuga 'salen'."
+      },
+      {
+        "pregunta": "Completa en presente (decir): 'Yo _____ siempre la verdad.'",
+        "opciones": [
+          "digo",
+          "decimos",
+          "dices",
+          "dicen"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'yo' con el verbo 'decir' se conjuga 'digo'."
+      },
+      {
+        "pregunta": "Completa en presente (decir): 'Tú _____ siempre la verdad.'",
+        "opciones": [
+          "dices",
+          "decimos",
+          "dice",
+          "digo"
+        ],
+        "respuesta": 0,
+        "explicacion": "En presente de indicativo, 'tú' con el verbo 'decir' se conjuga 'dices'."
+      },
+      {
+        "pregunta": "Completa en presente (decir): 'Ella _____ siempre la verdad.'",
+        "opciones": [
+          "digo",
+          "decimos",
+          "dice",
+          "dices"
+        ],
+        "respuesta": 2,
+        "explicacion": "En presente de indicativo, 'ella' con el verbo 'decir' se conjuga 'dice'."
+      },
+      {
+        "pregunta": "Completa en presente (decir): 'Nosotros _____ siempre la verdad.'",
+        "opciones": [
+          "dices",
+          "digo",
+          "dicen",
+          "decimos"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'nosotros' con el verbo 'decir' se conjuga 'decimos'."
+      },
+      {
+        "pregunta": "Completa en presente (decir): 'Ellos _____ siempre la verdad.'",
+        "opciones": [
+          "dice",
+          "digo",
+          "dices",
+          "dicen"
+        ],
+        "respuesta": 3,
+        "explicacion": "En presente de indicativo, 'ellos' con el verbo 'decir' se conjuga 'dicen'."
       }
     ],
     "frases": [
@@ -260,6 +2097,171 @@
           "Una tal"
         ],
         "respuesta": 0
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Este regalo es _____ mi madre.'",
+        "opciones": [
+          "por",
+          "con",
+          "de",
+          "para"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'para' para indicar el destinatario."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Gracias _____ tu ayuda con la mudanza.'",
+        "opciones": [
+          "a",
+          "en",
+          "por",
+          "para"
+        ],
+        "respuesta": 2,
+        "explicacion": "Usamos 'por' para expresar causa o agradecimiento."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Estudio español _____ trabajar en Latinoamérica.'",
+        "opciones": [
+          "hacia",
+          "por",
+          "para",
+          "con"
+        ],
+        "respuesta": 2,
+        "explicacion": "Usamos 'para' para expresar finalidad u objetivo."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Caminamos _____ el centro histórico toda la tarde.'",
+        "opciones": [
+          "hasta",
+          "para",
+          "por",
+          "hacia"
+        ],
+        "respuesta": 2,
+        "explicacion": "Usamos 'por' para movimiento a través de un lugar."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'El informe debe estar listo _____ el viernes.'",
+        "opciones": [
+          "para",
+          "desde",
+          "en",
+          "por"
+        ],
+        "respuesta": 0,
+        "explicacion": "Usamos 'para' para fechas límite."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Pagué veinte euros _____ esta chaqueta.'",
+        "opciones": [
+          "por",
+          "de",
+          "para",
+          "con"
+        ],
+        "respuesta": 0,
+        "explicacion": "Usamos 'por' para intercambios y precios."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Te envié el documento _____ correo electrónico.'",
+        "opciones": [
+          "para",
+          "a",
+          "en",
+          "por"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'por' para medios de comunicación o transporte."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Salimos _____ Barcelona mañana temprano.'",
+        "opciones": [
+          "para",
+          "con",
+          "por",
+          "desde"
+        ],
+        "respuesta": 0,
+        "explicacion": "Usamos 'para' para indicar destino."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'No fuimos a la playa _____ la lluvia.'",
+        "opciones": [
+          "con",
+          "para",
+          "desde",
+          "por"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'por' para expresar causa o motivo."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: '_____ mí, esta película es excelente.'",
+        "opciones": [
+          "De",
+          "Por",
+          "Según",
+          "Para"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'para' para introducir una opinión personal."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Dormí _____ ocho horas seguidas.'",
+        "opciones": [
+          "para",
+          "por",
+          "hasta",
+          "desde"
+        ],
+        "respuesta": 1,
+        "explicacion": "Usamos 'por' para expresar duración."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Trabajo mucho _____ ahorrar dinero.'",
+        "opciones": [
+          "por",
+          "de",
+          "en",
+          "para"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'para' + infinitivo para expresar propósito."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Cambié mi bicicleta _____ una guitarra.'",
+        "opciones": [
+          "para",
+          "a",
+          "con",
+          "por"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'por' para trueques o intercambios."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Esta herramienta sirve _____ cortar madera.'",
+        "opciones": [
+          "por",
+          "para",
+          "con",
+          "de"
+        ],
+        "respuesta": 1,
+        "explicacion": "Usamos 'para' para indicar la utilidad de un objeto."
+      },
+      {
+        "pregunta": "Elige la preposición correcta: 'Lo siento, llegué tarde _____ el tráfico.'",
+        "opciones": [
+          "con",
+          "para",
+          "hacia",
+          "por"
+        ],
+        "respuesta": 3,
+        "explicacion": "Usamos 'por' para indicar la causa de algo."
       }
     ],
     "vocabulario": [
@@ -364,6 +2366,1106 @@
           "Vivir"
         ],
         "respuesta": 2
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hablar): 'Ayer, yo _____ con el director.'",
+        "opciones": [
+          "hablaste",
+          "hablé",
+          "habló",
+          "hablaron"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'hablar' para 'yo' es 'hablé'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hablar): 'Ayer, tú _____ con el director.'",
+        "opciones": [
+          "hablé",
+          "hablaron",
+          "hablaste",
+          "hablamos"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'hablar' para 'tú' es 'hablaste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hablar): 'Ayer, él _____ con el director.'",
+        "opciones": [
+          "hablé",
+          "hablaron",
+          "habló",
+          "hablamos"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'hablar' para 'él' es 'habló'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hablar): 'Ayer, nosotros _____ con el director.'",
+        "opciones": [
+          "habló",
+          "hablamos",
+          "hablaste",
+          "hablaron"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'hablar' para 'nosotros' es 'hablamos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hablar): 'Ayer, ellos _____ con el director.'",
+        "opciones": [
+          "habló",
+          "hablé",
+          "hablaron",
+          "hablaste"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'hablar' para 'ellos' es 'hablaron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (comer): 'Anoche, yo _____ en un restaurante nuevo.'",
+        "opciones": [
+          "comieron",
+          "comí",
+          "comiste",
+          "comimos"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'comer' para 'yo' es 'comí'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (comer): 'Anoche, tú _____ en un restaurante nuevo.'",
+        "opciones": [
+          "comió",
+          "comí",
+          "comiste",
+          "comimos"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'comer' para 'tú' es 'comiste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (comer): 'Anoche, él _____ en un restaurante nuevo.'",
+        "opciones": [
+          "comieron",
+          "comimos",
+          "comió",
+          "comí"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'comer' para 'él' es 'comió'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (comer): 'Anoche, nosotros _____ en un restaurante nuevo.'",
+        "opciones": [
+          "comió",
+          "comiste",
+          "comimos",
+          "comieron"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'comer' para 'nosotros' es 'comimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (comer): 'Anoche, ellos _____ en un restaurante nuevo.'",
+        "opciones": [
+          "comí",
+          "comió",
+          "comieron",
+          "comiste"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'comer' para 'ellos' es 'comieron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (vivir): 'El año pasado, yo _____ en otra ciudad.'",
+        "opciones": [
+          "vivieron",
+          "vivió",
+          "viví",
+          "viviste"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'vivir' para 'yo' es 'viví'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (vivir): 'El año pasado, tú _____ en otra ciudad.'",
+        "opciones": [
+          "viví",
+          "vivieron",
+          "vivimos",
+          "viviste"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'vivir' para 'tú' es 'viviste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (vivir): 'El año pasado, él _____ en otra ciudad.'",
+        "opciones": [
+          "vivió",
+          "vivimos",
+          "viví",
+          "viviste"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'vivir' para 'él' es 'vivió'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (vivir): 'El año pasado, nosotros _____ en otra ciudad.'",
+        "opciones": [
+          "viví",
+          "vivieron",
+          "vivió",
+          "vivimos"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'vivir' para 'nosotros' es 'vivimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (vivir): 'El año pasado, ellos _____ en otra ciudad.'",
+        "opciones": [
+          "vivieron",
+          "viviste",
+          "vivió",
+          "vivimos"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'vivir' para 'ellos' es 'vivieron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (tener): 'Ayer, yo _____ una reunión importante.'",
+        "opciones": [
+          "tuvimos",
+          "tuve",
+          "tuvo",
+          "tuvieron"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'tener' para 'yo' es 'tuve'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (tener): 'Ayer, tú _____ una reunión importante.'",
+        "opciones": [
+          "tuve",
+          "tuvo",
+          "tuvimos",
+          "tuviste"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'tener' para 'tú' es 'tuviste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (tener): 'Ayer, él _____ una reunión importante.'",
+        "opciones": [
+          "tuvo",
+          "tuve",
+          "tuvimos",
+          "tuviste"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'tener' para 'él' es 'tuvo'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (tener): 'Ayer, nosotros _____ una reunión importante.'",
+        "opciones": [
+          "tuvimos",
+          "tuvieron",
+          "tuve",
+          "tuviste"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'tener' para 'nosotros' es 'tuvimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (tener): 'Ayer, ellos _____ una reunión importante.'",
+        "opciones": [
+          "tuviste",
+          "tuvimos",
+          "tuve",
+          "tuvieron"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'tener' para 'ellos' es 'tuvieron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hacer): 'El lunes, yo _____ todo el trabajo.'",
+        "opciones": [
+          "hice",
+          "hicieron",
+          "hizo",
+          "hiciste"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'hacer' para 'yo' es 'hice'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hacer): 'El lunes, tú _____ todo el trabajo.'",
+        "opciones": [
+          "hicimos",
+          "hicieron",
+          "hiciste",
+          "hice"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'hacer' para 'tú' es 'hiciste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hacer): 'El lunes, él _____ todo el trabajo.'",
+        "opciones": [
+          "hizo",
+          "hicimos",
+          "hiciste",
+          "hice"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'hacer' para 'él' es 'hizo'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hacer): 'El lunes, nosotros _____ todo el trabajo.'",
+        "opciones": [
+          "hicimos",
+          "hiciste",
+          "hice",
+          "hicieron"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'hacer' para 'nosotros' es 'hicimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (hacer): 'El lunes, ellos _____ todo el trabajo.'",
+        "opciones": [
+          "hizo",
+          "hiciste",
+          "hicieron",
+          "hicimos"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'hacer' para 'ellos' es 'hicieron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (ir): 'El domingo, yo _____ al concierto.'",
+        "opciones": [
+          "fuiste",
+          "fui",
+          "fuimos",
+          "fueron"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'ir' para 'yo' es 'fui'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (ir): 'El domingo, tú _____ al concierto.'",
+        "opciones": [
+          "fuiste",
+          "fue",
+          "fueron",
+          "fui"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'ir' para 'tú' es 'fuiste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (ir): 'El domingo, él _____ al concierto.'",
+        "opciones": [
+          "fue",
+          "fui",
+          "fuimos",
+          "fuiste"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'ir' para 'él' es 'fue'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (ir): 'El domingo, nosotros _____ al concierto.'",
+        "opciones": [
+          "fuimos",
+          "fueron",
+          "fue",
+          "fui"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'ir' para 'nosotros' es 'fuimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (ir): 'El domingo, ellos _____ al concierto.'",
+        "opciones": [
+          "fui",
+          "fueron",
+          "fue",
+          "fuimos"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'ir' para 'ellos' es 'fueron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poder): 'Finalmente, yo _____ resolver el problema.'",
+        "opciones": [
+          "pude",
+          "pudimos",
+          "pudieron",
+          "pudo"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'poder' para 'yo' es 'pude'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poder): 'Finalmente, tú _____ resolver el problema.'",
+        "opciones": [
+          "pudo",
+          "pudiste",
+          "pude",
+          "pudimos"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'poder' para 'tú' es 'pudiste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poder): 'Finalmente, él _____ resolver el problema.'",
+        "opciones": [
+          "pudimos",
+          "pudo",
+          "pudieron",
+          "pudiste"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'poder' para 'él' es 'pudo'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poder): 'Finalmente, nosotros _____ resolver el problema.'",
+        "opciones": [
+          "pudiste",
+          "pudo",
+          "pude",
+          "pudimos"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'poder' para 'nosotros' es 'pudimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poder): 'Finalmente, ellos _____ resolver el problema.'",
+        "opciones": [
+          "pude",
+          "pudimos",
+          "pudiste",
+          "pudieron"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'poder' para 'ellos' es 'pudieron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (venir): 'Ayer, yo _____ a visitar a los abuelos.'",
+        "opciones": [
+          "viniste",
+          "vinieron",
+          "vinimos",
+          "vine"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'venir' para 'yo' es 'vine'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (venir): 'Ayer, tú _____ a visitar a los abuelos.'",
+        "opciones": [
+          "vine",
+          "viniste",
+          "vinimos",
+          "vinieron"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'venir' para 'tú' es 'viniste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (venir): 'Ayer, él _____ a visitar a los abuelos.'",
+        "opciones": [
+          "viniste",
+          "vinieron",
+          "vino",
+          "vinimos"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'venir' para 'él' es 'vino'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (venir): 'Ayer, nosotros _____ a visitar a los abuelos.'",
+        "opciones": [
+          "vine",
+          "viniste",
+          "vinimos",
+          "vino"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'venir' para 'nosotros' es 'vinimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (venir): 'Ayer, ellos _____ a visitar a los abuelos.'",
+        "opciones": [
+          "vine",
+          "vinieron",
+          "vino",
+          "viniste"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'venir' para 'ellos' es 'vinieron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (decir): 'En la entrevista, yo _____ toda la verdad.'",
+        "opciones": [
+          "dijimos",
+          "dijiste",
+          "dijo",
+          "dije"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'decir' para 'yo' es 'dije'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (decir): 'En la entrevista, tú _____ toda la verdad.'",
+        "opciones": [
+          "dijimos",
+          "dijiste",
+          "dijeron",
+          "dije"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'decir' para 'tú' es 'dijiste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (decir): 'En la entrevista, él _____ toda la verdad.'",
+        "opciones": [
+          "dije",
+          "dijiste",
+          "dijo",
+          "dijimos"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'decir' para 'él' es 'dijo'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (decir): 'En la entrevista, nosotros _____ toda la verdad.'",
+        "opciones": [
+          "dije",
+          "dijiste",
+          "dijeron",
+          "dijimos"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'decir' para 'nosotros' es 'dijimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (decir): 'En la entrevista, ellos _____ toda la verdad.'",
+        "opciones": [
+          "dije",
+          "dijimos",
+          "dijiste",
+          "dijeron"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'decir' para 'ellos' es 'dijeron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poner): 'Esta mañana, yo _____ las cartas sobre el escritorio.'",
+        "opciones": [
+          "puso",
+          "puse",
+          "pusieron",
+          "pusiste"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'poner' para 'yo' es 'puse'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poner): 'Esta mañana, tú _____ las cartas sobre el escritorio.'",
+        "opciones": [
+          "pusiste",
+          "pusimos",
+          "puso",
+          "puse"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'poner' para 'tú' es 'pusiste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poner): 'Esta mañana, él _____ las cartas sobre el escritorio.'",
+        "opciones": [
+          "puso",
+          "pusiste",
+          "pusieron",
+          "puse"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'poner' para 'él' es 'puso'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poner): 'Esta mañana, nosotros _____ las cartas sobre el escritorio.'",
+        "opciones": [
+          "pusieron",
+          "pusimos",
+          "puse",
+          "puso"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'poner' para 'nosotros' es 'pusimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (poner): 'Esta mañana, ellos _____ las cartas sobre el escritorio.'",
+        "opciones": [
+          "pusieron",
+          "pusimos",
+          "puse",
+          "puso"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'poner' para 'ellos' es 'pusieron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (saber): 'Ayer, yo _____ la noticia por la radio.'",
+        "opciones": [
+          "supe",
+          "supieron",
+          "supo",
+          "supimos"
+        ],
+        "respuesta": 0,
+        "explicacion": "El pretérito indefinido de 'saber' para 'yo' es 'supe'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (saber): 'Ayer, tú _____ la noticia por la radio.'",
+        "opciones": [
+          "supimos",
+          "supo",
+          "supe",
+          "supiste"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'saber' para 'tú' es 'supiste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (saber): 'Ayer, él _____ la noticia por la radio.'",
+        "opciones": [
+          "supiste",
+          "supo",
+          "supe",
+          "supimos"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'saber' para 'él' es 'supo'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (saber): 'Ayer, nosotros _____ la noticia por la radio.'",
+        "opciones": [
+          "supiste",
+          "supimos",
+          "supe",
+          "supieron"
+        ],
+        "respuesta": 1,
+        "explicacion": "El pretérito indefinido de 'saber' para 'nosotros' es 'supimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (saber): 'Ayer, ellos _____ la noticia por la radio.'",
+        "opciones": [
+          "supe",
+          "supiste",
+          "supimos",
+          "supieron"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'saber' para 'ellos' es 'supieron'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (traer): 'Para la fiesta, yo _____ un pastel casero.'",
+        "opciones": [
+          "trajeron",
+          "trajiste",
+          "trajo",
+          "traje"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'traer' para 'yo' es 'traje'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (traer): 'Para la fiesta, tú _____ un pastel casero.'",
+        "opciones": [
+          "traje",
+          "trajo",
+          "trajiste",
+          "trajeron"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'traer' para 'tú' es 'trajiste'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (traer): 'Para la fiesta, él _____ un pastel casero.'",
+        "opciones": [
+          "traje",
+          "trajimos",
+          "trajo",
+          "trajeron"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'traer' para 'él' es 'trajo'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (traer): 'Para la fiesta, nosotros _____ un pastel casero.'",
+        "opciones": [
+          "traje",
+          "trajeron",
+          "trajiste",
+          "trajimos"
+        ],
+        "respuesta": 3,
+        "explicacion": "El pretérito indefinido de 'traer' para 'nosotros' es 'trajimos'."
+      },
+      {
+        "pregunta": "Completa en pretérito indefinido (traer): 'Para la fiesta, ellos _____ un pastel casero.'",
+        "opciones": [
+          "trajiste",
+          "trajimos",
+          "trajeron",
+          "traje"
+        ],
+        "respuesta": 2,
+        "explicacion": "El pretérito indefinido de 'traer' para 'ellos' es 'trajeron'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (tener): 'Mañana, yo _____ más tiempo libre.'",
+        "opciones": [
+          "tendrá",
+          "tendremos",
+          "tendré",
+          "tendrán"
+        ],
+        "respuesta": 2,
+        "explicacion": "'tener' tiene raíz irregular en futuro: para 'yo' es 'tendré'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (tener): 'Mañana, tú _____ más tiempo libre.'",
+        "opciones": [
+          "tendrás",
+          "tendremos",
+          "tendrá",
+          "tendré"
+        ],
+        "respuesta": 0,
+        "explicacion": "'tener' tiene raíz irregular en futuro: para 'tú' es 'tendrás'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (tener): 'Mañana, él _____ más tiempo libre.'",
+        "opciones": [
+          "tendremos",
+          "tendrá",
+          "tendrás",
+          "tendré"
+        ],
+        "respuesta": 1,
+        "explicacion": "'tener' tiene raíz irregular en futuro: para 'él' es 'tendrá'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (tener): 'Mañana, nosotros _____ más tiempo libre.'",
+        "opciones": [
+          "tendrás",
+          "tendremos",
+          "tendré",
+          "tendrán"
+        ],
+        "respuesta": 1,
+        "explicacion": "'tener' tiene raíz irregular en futuro: para 'nosotros' es 'tendremos'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (tener): 'Mañana, ellos _____ más tiempo libre.'",
+        "opciones": [
+          "tendrá",
+          "tendrán",
+          "tendremos",
+          "tendrás"
+        ],
+        "respuesta": 1,
+        "explicacion": "'tener' tiene raíz irregular en futuro: para 'ellos' es 'tendrán'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (hacer): 'La próxima semana, yo _____ un viaje corto.'",
+        "opciones": [
+          "harán",
+          "haré",
+          "hará",
+          "haremos"
+        ],
+        "respuesta": 1,
+        "explicacion": "'hacer' tiene raíz irregular en futuro: para 'yo' es 'haré'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (hacer): 'La próxima semana, tú _____ un viaje corto.'",
+        "opciones": [
+          "hará",
+          "harán",
+          "harás",
+          "haré"
+        ],
+        "respuesta": 2,
+        "explicacion": "'hacer' tiene raíz irregular en futuro: para 'tú' es 'harás'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (hacer): 'La próxima semana, él _____ un viaje corto.'",
+        "opciones": [
+          "haré",
+          "harán",
+          "haremos",
+          "hará"
+        ],
+        "respuesta": 3,
+        "explicacion": "'hacer' tiene raíz irregular en futuro: para 'él' es 'hará'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (hacer): 'La próxima semana, nosotros _____ un viaje corto.'",
+        "opciones": [
+          "harás",
+          "haremos",
+          "hará",
+          "haré"
+        ],
+        "respuesta": 1,
+        "explicacion": "'hacer' tiene raíz irregular en futuro: para 'nosotros' es 'haremos'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (hacer): 'La próxima semana, ellos _____ un viaje corto.'",
+        "opciones": [
+          "hará",
+          "harán",
+          "harás",
+          "haremos"
+        ],
+        "respuesta": 1,
+        "explicacion": "'hacer' tiene raíz irregular en futuro: para 'ellos' es 'harán'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (salir): 'Esta noche, yo _____ a cenar fuera.'",
+        "opciones": [
+          "saldremos",
+          "saldrán",
+          "saldrás",
+          "saldré"
+        ],
+        "respuesta": 3,
+        "explicacion": "'salir' tiene raíz irregular en futuro: para 'yo' es 'saldré'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (salir): 'Esta noche, tú _____ a cenar fuera.'",
+        "opciones": [
+          "saldrás",
+          "saldrá",
+          "saldrán",
+          "saldremos"
+        ],
+        "respuesta": 0,
+        "explicacion": "'salir' tiene raíz irregular en futuro: para 'tú' es 'saldrás'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (salir): 'Esta noche, él _____ a cenar fuera.'",
+        "opciones": [
+          "saldrá",
+          "saldré",
+          "saldremos",
+          "saldrán"
+        ],
+        "respuesta": 0,
+        "explicacion": "'salir' tiene raíz irregular en futuro: para 'él' es 'saldrá'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (salir): 'Esta noche, nosotros _____ a cenar fuera.'",
+        "opciones": [
+          "saldrá",
+          "saldremos",
+          "saldrán",
+          "saldrás"
+        ],
+        "respuesta": 1,
+        "explicacion": "'salir' tiene raíz irregular en futuro: para 'nosotros' es 'saldremos'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (salir): 'Esta noche, ellos _____ a cenar fuera.'",
+        "opciones": [
+          "saldrá",
+          "saldremos",
+          "saldrán",
+          "saldré"
+        ],
+        "respuesta": 2,
+        "explicacion": "'salir' tiene raíz irregular en futuro: para 'ellos' es 'saldrán'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poder): 'Pronto, yo _____ hablar con fluidez.'",
+        "opciones": [
+          "podrán",
+          "podrá",
+          "podré",
+          "podrás"
+        ],
+        "respuesta": 2,
+        "explicacion": "'poder' tiene raíz irregular en futuro: para 'yo' es 'podré'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poder): 'Pronto, tú _____ hablar con fluidez.'",
+        "opciones": [
+          "podremos",
+          "podrá",
+          "podrás",
+          "podré"
+        ],
+        "respuesta": 2,
+        "explicacion": "'poder' tiene raíz irregular en futuro: para 'tú' es 'podrás'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poder): 'Pronto, él _____ hablar con fluidez.'",
+        "opciones": [
+          "podré",
+          "podrá",
+          "podrás",
+          "podremos"
+        ],
+        "respuesta": 1,
+        "explicacion": "'poder' tiene raíz irregular en futuro: para 'él' es 'podrá'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poder): 'Pronto, nosotros _____ hablar con fluidez.'",
+        "opciones": [
+          "podrán",
+          "podrás",
+          "podré",
+          "podremos"
+        ],
+        "respuesta": 3,
+        "explicacion": "'poder' tiene raíz irregular en futuro: para 'nosotros' es 'podremos'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poder): 'Pronto, ellos _____ hablar con fluidez.'",
+        "opciones": [
+          "podré",
+          "podremos",
+          "podrás",
+          "podrán"
+        ],
+        "respuesta": 3,
+        "explicacion": "'poder' tiene raíz irregular en futuro: para 'ellos' es 'podrán'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (venir): 'El sábado, yo _____ a la celebración.'",
+        "opciones": [
+          "vendrás",
+          "vendré",
+          "vendremos",
+          "vendrá"
+        ],
+        "respuesta": 1,
+        "explicacion": "'venir' tiene raíz irregular en futuro: para 'yo' es 'vendré'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (venir): 'El sábado, tú _____ a la celebración.'",
+        "opciones": [
+          "vendrá",
+          "vendremos",
+          "vendrán",
+          "vendrás"
+        ],
+        "respuesta": 3,
+        "explicacion": "'venir' tiene raíz irregular en futuro: para 'tú' es 'vendrás'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (venir): 'El sábado, él _____ a la celebración.'",
+        "opciones": [
+          "vendrá",
+          "vendrán",
+          "vendremos",
+          "vendrás"
+        ],
+        "respuesta": 0,
+        "explicacion": "'venir' tiene raíz irregular en futuro: para 'él' es 'vendrá'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (venir): 'El sábado, nosotros _____ a la celebración.'",
+        "opciones": [
+          "vendremos",
+          "vendrá",
+          "vendrán",
+          "vendré"
+        ],
+        "respuesta": 0,
+        "explicacion": "'venir' tiene raíz irregular en futuro: para 'nosotros' es 'vendremos'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (venir): 'El sábado, ellos _____ a la celebración.'",
+        "opciones": [
+          "vendré",
+          "vendrá",
+          "vendrán",
+          "vendrás"
+        ],
+        "respuesta": 2,
+        "explicacion": "'venir' tiene raíz irregular en futuro: para 'ellos' es 'vendrán'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (decir): 'Más tarde, yo _____ el resultado final.'",
+        "opciones": [
+          "dirá",
+          "dirás",
+          "dirán",
+          "diré"
+        ],
+        "respuesta": 3,
+        "explicacion": "'decir' tiene raíz irregular en futuro: para 'yo' es 'diré'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (decir): 'Más tarde, tú _____ el resultado final.'",
+        "opciones": [
+          "dirán",
+          "dirá",
+          "dirás",
+          "diremos"
+        ],
+        "respuesta": 2,
+        "explicacion": "'decir' tiene raíz irregular en futuro: para 'tú' es 'dirás'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (decir): 'Más tarde, él _____ el resultado final.'",
+        "opciones": [
+          "dirás",
+          "diré",
+          "diremos",
+          "dirá"
+        ],
+        "respuesta": 3,
+        "explicacion": "'decir' tiene raíz irregular en futuro: para 'él' es 'dirá'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (decir): 'Más tarde, nosotros _____ el resultado final.'",
+        "opciones": [
+          "diré",
+          "diremos",
+          "dirán",
+          "dirá"
+        ],
+        "respuesta": 1,
+        "explicacion": "'decir' tiene raíz irregular en futuro: para 'nosotros' es 'diremos'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (decir): 'Más tarde, ellos _____ el resultado final.'",
+        "opciones": [
+          "diré",
+          "dirás",
+          "dirá",
+          "dirán"
+        ],
+        "respuesta": 3,
+        "explicacion": "'decir' tiene raíz irregular en futuro: para 'ellos' es 'dirán'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (saber): 'Mañana, yo _____ la respuesta definitiva.'",
+        "opciones": [
+          "sabrá",
+          "sabrás",
+          "sabré",
+          "sabrán"
+        ],
+        "respuesta": 2,
+        "explicacion": "'saber' tiene raíz irregular en futuro: para 'yo' es 'sabré'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (saber): 'Mañana, tú _____ la respuesta definitiva.'",
+        "opciones": [
+          "sabrás",
+          "sabrán",
+          "sabré",
+          "sabremos"
+        ],
+        "respuesta": 0,
+        "explicacion": "'saber' tiene raíz irregular en futuro: para 'tú' es 'sabrás'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (saber): 'Mañana, él _____ la respuesta definitiva.'",
+        "opciones": [
+          "sabrá",
+          "sabremos",
+          "sabrás",
+          "sabré"
+        ],
+        "respuesta": 0,
+        "explicacion": "'saber' tiene raíz irregular en futuro: para 'él' es 'sabrá'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (saber): 'Mañana, nosotros _____ la respuesta definitiva.'",
+        "opciones": [
+          "sabrá",
+          "sabremos",
+          "sabré",
+          "sabrán"
+        ],
+        "respuesta": 1,
+        "explicacion": "'saber' tiene raíz irregular en futuro: para 'nosotros' es 'sabremos'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (saber): 'Mañana, ellos _____ la respuesta definitiva.'",
+        "opciones": [
+          "sabrán",
+          "sabremos",
+          "sabré",
+          "sabrás"
+        ],
+        "respuesta": 0,
+        "explicacion": "'saber' tiene raíz irregular en futuro: para 'ellos' es 'sabrán'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poner): 'Después, yo _____ todo en orden.'",
+        "opciones": [
+          "pondrás",
+          "pondrán",
+          "pondré",
+          "pondremos"
+        ],
+        "respuesta": 2,
+        "explicacion": "'poner' tiene raíz irregular en futuro: para 'yo' es 'pondré'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poner): 'Después, tú _____ todo en orden.'",
+        "opciones": [
+          "pondrá",
+          "pondrás",
+          "pondré",
+          "pondrán"
+        ],
+        "respuesta": 1,
+        "explicacion": "'poner' tiene raíz irregular en futuro: para 'tú' es 'pondrás'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poner): 'Después, él _____ todo en orden.'",
+        "opciones": [
+          "pondré",
+          "pondrán",
+          "pondrás",
+          "pondrá"
+        ],
+        "respuesta": 3,
+        "explicacion": "'poner' tiene raíz irregular en futuro: para 'él' es 'pondrá'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poner): 'Después, nosotros _____ todo en orden.'",
+        "opciones": [
+          "pondrás",
+          "pondrán",
+          "pondré",
+          "pondremos"
+        ],
+        "respuesta": 3,
+        "explicacion": "'poner' tiene raíz irregular en futuro: para 'nosotros' es 'pondremos'."
+      },
+      {
+        "pregunta": "Completa en futuro simple (poner): 'Después, ellos _____ todo en orden.'",
+        "opciones": [
+          "pondrás",
+          "pondremos",
+          "pondré",
+          "pondrán"
+        ],
+        "respuesta": 3,
+        "explicacion": "'poner' tiene raíz irregular en futuro: para 'ellos' es 'pondrán'."
       }
     ],
     "comprensión": [
@@ -574,6 +3676,171 @@
           "Ser matemático"
         ],
         "respuesta": 1
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «tomar el pelo»?",
+        "opciones": [
+          "enfadarse mucho",
+          "burlarse o bromear con alguien",
+          "cortar el cabello",
+          "ayudar sin pedir nada"
+        ],
+        "respuesta": 1,
+        "explicacion": "En español, «tomar el pelo» significa burlarse o bromear con alguien."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «echar una mano»?",
+        "opciones": [
+          "despedirse rápido",
+          "aplaudir fuerte",
+          "ayudar a alguien",
+          "saludar de lejos"
+        ],
+        "respuesta": 2,
+        "explicacion": "En español, «echar una mano» significa ayudar a alguien."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «dar en el clavo»?",
+        "opciones": [
+          "cometer un error grave",
+          "trabajar con herramientas",
+          "perder la paciencia",
+          "acertar exactamente en un asunto"
+        ],
+        "respuesta": 3,
+        "explicacion": "En español, «dar en el clavo» significa acertar exactamente en un asunto."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «estar en las nubes»?",
+        "opciones": [
+          "estar distraído o desconcentrado",
+          "tener mucho frío",
+          "sentirse muy alto",
+          "viajar en avión"
+        ],
+        "respuesta": 0,
+        "explicacion": "En español, «estar en las nubes» significa estar distraído o desconcentrado."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «costar un ojo de la cara»?",
+        "opciones": [
+          "doler físicamente",
+          "ser muy peligroso",
+          "ser extremadamente caro",
+          "ser fácil de conseguir"
+        ],
+        "respuesta": 2,
+        "explicacion": "En español, «costar un ojo de la cara» significa ser extremadamente caro."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «quedarse de piedra»?",
+        "opciones": [
+          "dormirse rápido",
+          "ponerse muy fuerte",
+          "sentir mucho peso",
+          "quedar muy sorprendido o sin reacción"
+        ],
+        "respuesta": 3,
+        "explicacion": "En español, «quedarse de piedra» significa quedar muy sorprendido o sin reacción."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «tirar la toalla»?",
+        "opciones": [
+          "limpiar la casa",
+          "empezar un deporte",
+          "rendirse o darse por vencido",
+          "terminar de bañarse"
+        ],
+        "respuesta": 2,
+        "explicacion": "En español, «tirar la toalla» significa rendirse o darse por vencido."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «no tener pelos en la lengua»?",
+        "opciones": [
+          "hablar con total franqueza y sin rodeos",
+          "hablar muy despacio",
+          "callarse siempre",
+          "hablar varios idiomas"
+        ],
+        "respuesta": 0,
+        "explicacion": "En español, «no tener pelos en la lengua» significa hablar con total franqueza y sin rodeos."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «pan comido»?",
+        "opciones": [
+          "algo muy barato",
+          "algo muy fácil de hacer",
+          "un trabajo agotador",
+          "una comida deliciosa"
+        ],
+        "respuesta": 1,
+        "explicacion": "En español, «pan comido» significa algo muy fácil de hacer."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «ponerse las pilas»?",
+        "opciones": [
+          "esforzarse y activarse para hacer algo",
+          "irse a dormir",
+          "enfadarse con todos",
+          "comprar baterías"
+        ],
+        "respuesta": 0,
+        "explicacion": "En español, «ponerse las pilas» significa esforzarse y activarse para hacer algo."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «meter la pata»?",
+        "opciones": [
+          "cometer una equivocación o imprudencia",
+          "entrar sin permiso",
+          "caminar muy rápido",
+          "ganar una carrera"
+        ],
+        "respuesta": 0,
+        "explicacion": "En español, «meter la pata» significa cometer una equivocación o imprudencia."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «ser uña y carne»?",
+        "opciones": [
+          "discutir todo el tiempo",
+          "trabajar en lo mismo",
+          "parecerse físicamente",
+          "ser amigos inseparables"
+        ],
+        "respuesta": 3,
+        "explicacion": "En español, «ser uña y carne» significa ser amigos inseparables."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «ir al grano»?",
+        "opciones": [
+          "comprar cereales",
+          "esperar pacientemente",
+          "hablar directamente del asunto principal",
+          "dar muchas vueltas"
+        ],
+        "respuesta": 2,
+        "explicacion": "En español, «ir al grano» significa hablar directamente del asunto principal."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «llover sobre mojado»?",
+        "opciones": [
+          "tener mucha suerte",
+          "empezar desde cero",
+          "llover durante días",
+          "repetirse un problema sobre otro anterior"
+        ],
+        "respuesta": 3,
+        "explicacion": "En español, «llover sobre mojado» significa repetirse un problema sobre otro anterior."
+      },
+      {
+        "pregunta": "¿Qué significa la expresión «verle las orejas al lobo»?",
+        "opciones": [
+          "tener buena vista",
+          "ir de excursión",
+          "percibir un peligro muy cercano",
+          "asustarse sin motivo"
+        ],
+        "respuesta": 2,
+        "explicacion": "En español, «verle las orejas al lobo» significa percibir un peligro muy cercano."
       }
     ],
     "literatura": [
@@ -626,6 +3893,646 @@
           "XVIII-XIX"
         ],
         "respuesta": 2
+      }
+    ],
+    "verbos": [
+      {
+        "pregunta": "Completa en presente de subjuntivo (hablar): 'Espero que él _____ con calma.'",
+        "opciones": [
+          "hables",
+          "hablemos",
+          "hablen",
+          "hable"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'espero que', se usa subjuntivo: 'hablar' con 'él' es 'hable'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (hablar): 'Espero que tú _____ con calma.'",
+        "opciones": [
+          "hable",
+          "hablemos",
+          "hables",
+          "hablen"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'espero que', se usa subjuntivo: 'hablar' con 'tú' es 'hables'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (hablar): 'Espero que nosotros _____ con calma.'",
+        "opciones": [
+          "hables",
+          "hablemos",
+          "hablen",
+          "hable"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'espero que', se usa subjuntivo: 'hablar' con 'nosotros' es 'hablemos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (hablar): 'Espero que ellos _____ con calma.'",
+        "opciones": [
+          "hables",
+          "hablemos",
+          "hablen",
+          "hable"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'espero que', se usa subjuntivo: 'hablar' con 'ellos' es 'hablen'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (tener): 'Ojalá él _____ buen viaje.'",
+        "opciones": [
+          "tengas",
+          "tengamos",
+          "tenga",
+          "tengan"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'ojalá', se usa subjuntivo: 'tener' con 'él' es 'tenga'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (tener): 'Ojalá tú _____ buen viaje.'",
+        "opciones": [
+          "tengan",
+          "tengamos",
+          "tenga",
+          "tengas"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'ojalá', se usa subjuntivo: 'tener' con 'tú' es 'tengas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (tener): 'Ojalá nosotros _____ buen viaje.'",
+        "opciones": [
+          "tenga",
+          "tengamos",
+          "tengas",
+          "tengan"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'ojalá', se usa subjuntivo: 'tener' con 'nosotros' es 'tengamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (tener): 'Ojalá ellos _____ buen viaje.'",
+        "opciones": [
+          "tengan",
+          "tenga",
+          "tengas",
+          "tengamos"
+        ],
+        "respuesta": 0,
+        "explicacion": "Tras 'ojalá', se usa subjuntivo: 'tener' con 'ellos' es 'tengan'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (hacer): 'Es necesario que él _____ el esfuerzo.'",
+        "opciones": [
+          "hagamos",
+          "hagas",
+          "hagan",
+          "haga"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'es necesario que', se usa subjuntivo: 'hacer' con 'él' es 'haga'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (hacer): 'Es necesario que tú _____ el esfuerzo.'",
+        "opciones": [
+          "hagamos",
+          "haga",
+          "hagas",
+          "hagan"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'es necesario que', se usa subjuntivo: 'hacer' con 'tú' es 'hagas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (hacer): 'Es necesario que nosotros _____ el esfuerzo.'",
+        "opciones": [
+          "haga",
+          "hagas",
+          "hagan",
+          "hagamos"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'es necesario que', se usa subjuntivo: 'hacer' con 'nosotros' es 'hagamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (hacer): 'Es necesario que ellos _____ el esfuerzo.'",
+        "opciones": [
+          "hagamos",
+          "hagas",
+          "hagan",
+          "haga"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'es necesario que', se usa subjuntivo: 'hacer' con 'ellos' es 'hagan'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (ser): 'Quiero que él _____ muy felices.'",
+        "opciones": [
+          "sean",
+          "seamos",
+          "sea",
+          "seas"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'quiero que', se usa subjuntivo: 'ser' con 'él' es 'sea'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (ser): 'Quiero que tú _____ muy felices.'",
+        "opciones": [
+          "sea",
+          "sean",
+          "seas",
+          "seamos"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'quiero que', se usa subjuntivo: 'ser' con 'tú' es 'seas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (ser): 'Quiero que nosotros _____ muy felices.'",
+        "opciones": [
+          "seas",
+          "sea",
+          "sean",
+          "seamos"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'quiero que', se usa subjuntivo: 'ser' con 'nosotros' es 'seamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (ser): 'Quiero que ellos _____ muy felices.'",
+        "opciones": [
+          "seas",
+          "sean",
+          "seamos",
+          "sea"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'quiero que', se usa subjuntivo: 'ser' con 'ellos' es 'sean'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (ir): 'Recomiendo que él _____ al médico hoy.'",
+        "opciones": [
+          "vayamos",
+          "vayas",
+          "vaya",
+          "vayan"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'recomiendo que', se usa subjuntivo: 'ir' con 'él' es 'vaya'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (ir): 'Recomiendo que tú _____ al médico hoy.'",
+        "opciones": [
+          "vayamos",
+          "vaya",
+          "vayas",
+          "vayan"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'recomiendo que', se usa subjuntivo: 'ir' con 'tú' es 'vayas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (ir): 'Recomiendo que nosotros _____ al médico hoy.'",
+        "opciones": [
+          "vaya",
+          "vayan",
+          "vayamos",
+          "vayas"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'recomiendo que', se usa subjuntivo: 'ir' con 'nosotros' es 'vayamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (ir): 'Recomiendo que ellos _____ al médico hoy.'",
+        "opciones": [
+          "vaya",
+          "vayas",
+          "vayamos",
+          "vayan"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'recomiendo que', se usa subjuntivo: 'ir' con 'ellos' es 'vayan'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (poder): 'Dudo que él _____ llegar antes de las ocho.'",
+        "opciones": [
+          "podamos",
+          "pueda",
+          "puedas",
+          "puedan"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'dudo que', se usa subjuntivo: 'poder' con 'él' es 'pueda'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (poder): 'Dudo que tú _____ llegar antes de las ocho.'",
+        "opciones": [
+          "podamos",
+          "pueda",
+          "puedan",
+          "puedas"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'dudo que', se usa subjuntivo: 'poder' con 'tú' es 'puedas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (poder): 'Dudo que nosotros _____ llegar antes de las ocho.'",
+        "opciones": [
+          "puedas",
+          "pueda",
+          "podamos",
+          "puedan"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'dudo que', se usa subjuntivo: 'poder' con 'nosotros' es 'podamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (poder): 'Dudo que ellos _____ llegar antes de las ocho.'",
+        "opciones": [
+          "pueda",
+          "puedan",
+          "puedas",
+          "podamos"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'dudo que', se usa subjuntivo: 'poder' con 'ellos' es 'puedan'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (venir): 'Me alegra que él _____ a la cena.'",
+        "opciones": [
+          "vengan",
+          "vengamos",
+          "venga",
+          "vengas"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'me alegra que', se usa subjuntivo: 'venir' con 'él' es 'venga'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (venir): 'Me alegra que tú _____ a la cena.'",
+        "opciones": [
+          "vengamos",
+          "vengan",
+          "vengas",
+          "venga"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'me alegra que', se usa subjuntivo: 'venir' con 'tú' es 'vengas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (venir): 'Me alegra que nosotros _____ a la cena.'",
+        "opciones": [
+          "vengas",
+          "venga",
+          "vengan",
+          "vengamos"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'me alegra que', se usa subjuntivo: 'venir' con 'nosotros' es 'vengamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (venir): 'Me alegra que ellos _____ a la cena.'",
+        "opciones": [
+          "vengamos",
+          "venga",
+          "vengas",
+          "vengan"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'me alegra que', se usa subjuntivo: 'venir' con 'ellos' es 'vengan'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (saber): 'No creo que él _____ toda la historia.'",
+        "opciones": [
+          "sepamos",
+          "sepan",
+          "sepas",
+          "sepa"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'no creo que', se usa subjuntivo: 'saber' con 'él' es 'sepa'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (saber): 'No creo que tú _____ toda la historia.'",
+        "opciones": [
+          "sepan",
+          "sepas",
+          "sepamos",
+          "sepa"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'no creo que', se usa subjuntivo: 'saber' con 'tú' es 'sepas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (saber): 'No creo que nosotros _____ toda la historia.'",
+        "opciones": [
+          "sepan",
+          "sepamos",
+          "sepa",
+          "sepas"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'no creo que', se usa subjuntivo: 'saber' con 'nosotros' es 'sepamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (saber): 'No creo que ellos _____ toda la historia.'",
+        "opciones": [
+          "sepan",
+          "sepas",
+          "sepa",
+          "sepamos"
+        ],
+        "respuesta": 0,
+        "explicacion": "Tras 'no creo que', se usa subjuntivo: 'saber' con 'ellos' es 'sepan'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (salir): 'Prefiero que él _____ más temprano.'",
+        "opciones": [
+          "salga",
+          "salgan",
+          "salgas",
+          "salgamos"
+        ],
+        "respuesta": 0,
+        "explicacion": "Tras 'prefiero que', se usa subjuntivo: 'salir' con 'él' es 'salga'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (salir): 'Prefiero que tú _____ más temprano.'",
+        "opciones": [
+          "salgan",
+          "salgamos",
+          "salga",
+          "salgas"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'prefiero que', se usa subjuntivo: 'salir' con 'tú' es 'salgas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (salir): 'Prefiero que nosotros _____ más temprano.'",
+        "opciones": [
+          "salgas",
+          "salgamos",
+          "salgan",
+          "salga"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'prefiero que', se usa subjuntivo: 'salir' con 'nosotros' es 'salgamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (salir): 'Prefiero que ellos _____ más temprano.'",
+        "opciones": [
+          "salgan",
+          "salgas",
+          "salga",
+          "salgamos"
+        ],
+        "respuesta": 0,
+        "explicacion": "Tras 'prefiero que', se usa subjuntivo: 'salir' con 'ellos' es 'salgan'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (decir): 'Te pido que él _____ lo que piensas.'",
+        "opciones": [
+          "diga",
+          "digamos",
+          "digan",
+          "digas"
+        ],
+        "respuesta": 0,
+        "explicacion": "Tras 'te pido que', se usa subjuntivo: 'decir' con 'él' es 'diga'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (decir): 'Te pido que tú _____ lo que piensas.'",
+        "opciones": [
+          "digamos",
+          "digas",
+          "digan",
+          "diga"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'te pido que', se usa subjuntivo: 'decir' con 'tú' es 'digas'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (decir): 'Te pido que nosotros _____ lo que piensas.'",
+        "opciones": [
+          "digas",
+          "digamos",
+          "digan",
+          "diga"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'te pido que', se usa subjuntivo: 'decir' con 'nosotros' es 'digamos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (decir): 'Te pido que ellos _____ lo que piensas.'",
+        "opciones": [
+          "diga",
+          "digan",
+          "digas",
+          "digamos"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'te pido que', se usa subjuntivo: 'decir' con 'ellos' es 'digan'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (estar): 'Ojalá él _____ listos a tiempo.'",
+        "opciones": [
+          "estemos",
+          "esté",
+          "estés",
+          "estén"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'ojalá', se usa subjuntivo: 'estar' con 'él' es 'esté'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (estar): 'Ojalá tú _____ listos a tiempo.'",
+        "opciones": [
+          "estemos",
+          "estés",
+          "esté",
+          "estén"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'ojalá', se usa subjuntivo: 'estar' con 'tú' es 'estés'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (estar): 'Ojalá nosotros _____ listos a tiempo.'",
+        "opciones": [
+          "estén",
+          "estemos",
+          "estés",
+          "esté"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'ojalá', se usa subjuntivo: 'estar' con 'nosotros' es 'estemos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (estar): 'Ojalá ellos _____ listos a tiempo.'",
+        "opciones": [
+          "estemos",
+          "estés",
+          "estén",
+          "esté"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'ojalá', se usa subjuntivo: 'estar' con 'ellos' es 'estén'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (dar): 'Espero que él _____ una buena explicación.'",
+        "opciones": [
+          "des",
+          "den",
+          "dé",
+          "demos"
+        ],
+        "respuesta": 2,
+        "explicacion": "Tras 'espero que', se usa subjuntivo: 'dar' con 'él' es 'dé'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (dar): 'Espero que tú _____ una buena explicación.'",
+        "opciones": [
+          "den",
+          "dé",
+          "demos",
+          "des"
+        ],
+        "respuesta": 3,
+        "explicacion": "Tras 'espero que', se usa subjuntivo: 'dar' con 'tú' es 'des'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (dar): 'Espero que nosotros _____ una buena explicación.'",
+        "opciones": [
+          "des",
+          "demos",
+          "den",
+          "dé"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'espero que', se usa subjuntivo: 'dar' con 'nosotros' es 'demos'."
+      },
+      {
+        "pregunta": "Completa en presente de subjuntivo (dar): 'Espero que ellos _____ una buena explicación.'",
+        "opciones": [
+          "des",
+          "den",
+          "demos",
+          "dé"
+        ],
+        "respuesta": 1,
+        "explicacion": "Tras 'espero que', se usa subjuntivo: 'dar' con 'ellos' es 'den'."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (tener): 'Si yo _____ más tiempo, aprendería piano.'",
+        "opciones": [
+          "tenía",
+          "tengo",
+          "tuviera",
+          "tendré"
+        ],
+        "respuesta": 2,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('tuviera')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (ser): 'Si ella _____ presidenta, cambiaría la ley.'",
+        "opciones": [
+          "es",
+          "era",
+          "será",
+          "fuera"
+        ],
+        "respuesta": 3,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('fuera')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (poder): 'Si nosotros _____ viajar hoy, iríamos a Perú.'",
+        "opciones": [
+          "podremos",
+          "podemos",
+          "pudiéramos",
+          "podíamos"
+        ],
+        "respuesta": 2,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('pudiéramos')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (saber): 'Si ellos _____ la respuesta, te la dirían.'",
+        "opciones": [
+          "sabrán",
+          "sabían",
+          "saben",
+          "supieran"
+        ],
+        "respuesta": 3,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('supieran')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (hacer): 'Si tú _____ más ejercicio, dormirías mejor.'",
+        "opciones": [
+          "haces",
+          "hicieras",
+          "harás",
+          "hacías"
+        ],
+        "respuesta": 1,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('hicieras')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (estar): 'Si él _____ aquí, nos ayudaría seguro.'",
+        "opciones": [
+          "está",
+          "estará",
+          "estaba",
+          "estuviera"
+        ],
+        "respuesta": 3,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('estuviera')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (venir): 'Ojalá ellos _____ a la inauguración mañana.'",
+        "opciones": [
+          "vendrán",
+          "vinieran",
+          "venían",
+          "vienen"
+        ],
+        "respuesta": 1,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('vinieran')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (decir): 'Me gustaría que tú me _____ la verdad.'",
+        "opciones": [
+          "dijeras",
+          "dices",
+          "dirás",
+          "decías"
+        ],
+        "respuesta": 0,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('dijeras')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (haber): 'Si _____ menos ruido, podría concentrarme.'",
+        "opciones": [
+          "hay",
+          "hubiera",
+          "habrá",
+          "había"
+        ],
+        "respuesta": 1,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('hubiera')."
+      },
+      {
+        "pregunta": "Completa la oración hipotética (querer): 'Si vosotros _____ colaborar, seríais bienvenidos.'",
+        "opciones": [
+          "queréis",
+          "quisierais",
+          "querréis",
+          "queríais"
+        ],
+        "respuesta": 1,
+        "explicacion": "Las oraciones condicionales hipotéticas con 'si' requieren imperfecto de subjuntivo ('quisierais')."
       }
     ]
   }

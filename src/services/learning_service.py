@@ -1,4 +1,5 @@
 import logging
+import math
 from typing import Any, Dict, List, Optional
 
 from src.models.exercise import Exercise
@@ -21,6 +22,16 @@ ACHIEVEMENT_DEFINITIONS = [
     ("challenger", "🏆 Retador", "Consigue 10 o más puntos en retos/duelos", lambda s: s["challenge_score"] >= 10),
     ("ambassador", "🤝 Embajador", "Invita al menos a 1 amigo", lambda s: s["referrals"] >= 1),
 ]
+
+
+def compute_rank_percentile(rank: int, total_users: int) -> tuple[int, int]:
+    """Calcula (top_percent, better_than_percent) a partir del puesto y total de estudiantes."""
+    if total_users <= 0 or rank <= 0:
+        return 100, 0
+    clamped_rank = min(rank, total_users)
+    top_percent = max(1, math.ceil((clamped_rank / total_users) * 100))
+    better_than_percent = max(0, min(99, round(((total_users - clamped_rank) / total_users) * 100)))
+    return top_percent, better_than_percent
 
 
 def compute_achievements(stats: Dict[str, Any]) -> Dict[str, List[Dict[str, str]]]:
@@ -229,6 +240,63 @@ class LearningService:
         ]
 
     @staticmethod
+    def get_user_rank_comparison(user_id: int) -> Optional[Dict[str, Any]]:
+        """Compara al usuario contra todos los estudiantes activos y contra el promedio de su nivel."""
+        with DatabaseService.get_cursor() as cursor:
+            cursor.execute("""
+                WITH user_scores AS (
+                    SELECT
+                        u.user_id,
+                        COALESCE(u.level, 'principiante') AS level,
+                        COUNT(ue.id) AS correct_exercises,
+                        COALESCE(u.challenge_score, 0) + COUNT(ue.id) AS total_score
+                    FROM users u
+                    LEFT JOIN user_ejercicios ue
+                        ON ue.user_id = u.user_id AND ue.is_correct = TRUE
+                    WHERE COALESCE(u.is_active, TRUE) = TRUE
+                    GROUP BY u.user_id, u.level, u.challenge_score
+                ),
+                ranked AS (
+                    SELECT
+                        user_id,
+                        level,
+                        correct_exercises,
+                        total_score,
+                        RANK() OVER (ORDER BY total_score DESC, correct_exercises DESC) AS global_rank,
+                        COUNT(*) OVER () AS total_users,
+                        AVG(correct_exercises) OVER (PARTITION BY level) AS level_avg_exercises
+                    FROM user_scores
+                )
+                SELECT
+                    global_rank,
+                    total_users,
+                    total_score,
+                    correct_exercises,
+                    level,
+                    level_avg_exercises
+                FROM ranked
+                WHERE user_id = %s
+            """, (user_id,))
+            row = cursor.fetchone()
+
+        if not row:
+            return None
+
+        rank = int(row[0])
+        total_users = int(row[1])
+        top_percent, better_than_percent = compute_rank_percentile(rank, total_users)
+        return {
+            "rank": rank,
+            "total_users": total_users,
+            "top_percent": top_percent,
+            "better_than_percent": better_than_percent,
+            "user_score": int(row[2] or 0),
+            "user_exercises": int(row[3] or 0),
+            "level": row[4] or "principiante",
+            "level_avg_exercises": round(float(row[5] or 0.0), 1),
+        }
+
+    @staticmethod
     def get_user_achievements(user_id: int) -> Optional[Dict[str, List[Dict[str, str]]]]:
         stats = UserService.get_user_stats(user_id)
         if not stats:
@@ -283,19 +351,45 @@ class LearningService:
             return row[0] if row else None
 
     @staticmethod
-    def get_users_for_reminder(hour: int) -> List[int]:
-        """Devuelve usuarios activos con recordatorio a esa hora que aún NO practicaron hoy."""
+    def set_timezone_offset(user_id: int, offset_hours: int) -> None:
+        if not -12 <= offset_hours <= 14:
+            raise ValueError(f"Offset de zona horaria inválido: {offset_hours}")
+        with DatabaseService.get_cursor() as cursor:
+            cursor.execute(
+                "UPDATE users SET timezone_offset = %s WHERE user_id = %s",
+                (offset_hours, user_id),
+            )
+
+    @staticmethod
+    def get_reminder_settings(user_id: int) -> tuple[Optional[int], int]:
+        """Devuelve (reminder_hour, timezone_offset) del usuario."""
+        with DatabaseService.get_cursor() as cursor:
+            cursor.execute(
+                "SELECT reminder_hour, COALESCE(timezone_offset, 0) FROM users WHERE user_id = %s",
+                (user_id,),
+            )
+            row = cursor.fetchone()
+            if not row:
+                return None, 0
+            return row[0], int(row[1])
+
+    @staticmethod
+    def get_users_for_reminder(utc_hour: int) -> List[int]:
+        """Devuelve usuarios activos cuya hora local actual coincide con su reminder_hour
+        y que aún NO practicaron en su día local."""
         with DatabaseService.get_cursor() as cursor:
             cursor.execute("""
                 SELECT u.user_id
                 FROM users u
                 WHERE COALESCE(u.is_active, TRUE) = TRUE
-                  AND u.reminder_hour = %s
+                  AND u.reminder_hour IS NOT NULL
+                  AND (((%s + COALESCE(u.timezone_offset, 0)) %% 24) + 24) %% 24 = u.reminder_hour
                   AND NOT EXISTS (
                       SELECT 1
                       FROM user_ejercicios ue
                       WHERE ue.user_id = u.user_id
-                        AND ue.completed_at >= CURRENT_DATE
+                        AND (ue.completed_at + make_interval(hours => COALESCE(u.timezone_offset, 0)))::date
+                            = (CURRENT_TIMESTAMP + make_interval(hours => COALESCE(u.timezone_offset, 0)))::date
                   )
-            """, (hour,))
+            """, (utc_hour,))
             return [row[0] for row in cursor.fetchall()]

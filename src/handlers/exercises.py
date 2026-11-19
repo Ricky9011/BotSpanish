@@ -1,17 +1,21 @@
 # handlers/exercises.py - VERSIÓN COMPLETA CON RETOS DIARIOS INTEGRADOS
 import json
 import logging
+import os
+import random
 import re
 from typing import Dict, Any, Optional
 from aiogram import Router, F
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import Message, CallbackQuery, ReplyKeyboardMarkup, KeyboardButton
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
-from aiogram.utils.keyboard import ReplyKeyboardBuilder
+from aiogram.utils.keyboard import InlineKeyboardBuilder, ReplyKeyboardBuilder
 from src.keyboards.main_menu import MainMenuKeyboard
 from src.services.user_service import UserService
 from src.services.exercise_service import ExerciseService
 from src.services.learning_service import LearningService
+from src.services.premium_service import PremiumService
 from src.keyboards.inline import result_keyboard, challenge_result_keyboard, retry_keyboard
 
 logger = logging.getLogger(__name__)
@@ -19,6 +23,52 @@ router = Router(name="exercises")
 
 MAX_ATTEMPTS = 3
 VALID_LEVELS = ["principiante", "intermedio", "avanzado"]
+
+# Efectos nativos de pantalla completa de Telegram (Bot API)
+EFFECT_CONFETTI = "5046509860389126442"  # 🎉 Confeti / fuegos artificiales
+EFFECT_FIRE = "5104841245755180586"      # 🔥 Fuego
+EFFECT_THUMBS_UP = "5107584321108051014"  # 👍 Pulgar arriba animado
+
+CELEBRATION_HEADERS = [
+    "🎉 *¡Correcto\\!*",
+    "🚀 *¡Brillante\\!*",
+    "🌟 *¡Excelente\\!*",
+    "👏 *¡Muy bien\\!*",
+    "🥳 *¡Clavado\\!*",
+]
+
+
+async def send_celebration_answer(
+    message: Message,
+    text: str,
+    reply_markup,
+    is_challenge: bool = False,
+) -> None:
+    """Envía respuesta de acierto con animación nativa de Telegram (+ GIF opcional si está en .env)."""
+    effect_id = EFFECT_FIRE if is_challenge else random.choice([EFFECT_CONFETTI, EFFECT_CONFETTI, EFFECT_THUMBS_UP])
+
+    gif_ids_raw = os.getenv("CELEBRATION_GIF_IDS", "").strip()
+    if gif_ids_raw and hasattr(message, "answer_animation"):
+        gif_ids = [g.strip() for g in gif_ids_raw.split(",") if g.strip()]
+        if gif_ids:
+            try:
+                await message.answer_animation(random.choice(gif_ids))
+            except Exception:
+                logger.debug("No se pudo enviar GIF de celebración", exc_info=True)
+
+    try:
+        await message.answer(
+            text,
+            reply_markup=reply_markup,
+            parse_mode="MarkdownV2",
+            message_effect_id=effect_id,
+        )
+    except (TelegramBadRequest, TypeError):
+        await message.answer(
+            text,
+            reply_markup=reply_markup,
+            parse_mode="MarkdownV2",
+        )
 
 
 class ExerciseStates:
@@ -176,24 +226,27 @@ async def handle_correct_answer(
 
     # Determinar si es reto o ejercicio normal
     is_challenge = user_data.get("is_challenge", False)
+    header = random.choice(CELEBRATION_HEADERS)
 
     if is_challenge:
         points = max(1, 4 - attempts)  # 3 pts al primer intento, 2 al segundo, 1 al tercero
         LearningService.add_challenge_points(user_id, points)
         challenge_level = user_data.get("challenge_level", "desconocido").upper()
-        await message.answer(
-            f"✅ *¡Correcto\\!* \\+{points} puntos\n\n"
+        await send_celebration_answer(
+            message,
+            f"{header} \\+{points} puntos\n\n"
             f"💡 *Explicación\\:* {explanation}\n\n"
             f"🏅 ¡Has superado un reto de nivel {escape_markdown_v2(challenge_level)}\\!",
             reply_markup=challenge_result_keyboard(),
-            parse_mode="MarkdownV2"
+            is_challenge=True,
         )
     else:
-        await message.answer(
-            f"✅ *¡Correcto\\!* \\+1 punto\n\n"
+        await send_celebration_answer(
+            message,
+            f"{header} \\+1 punto\n\n"
             f"💡 *Explicación\\:* {explanation}",
             reply_markup=result_keyboard(is_correct=True),
-            parse_mode="MarkdownV2"
+            is_challenge=False,
         )
 
 
@@ -289,11 +342,26 @@ async def setup_exercise_state(
 
 @router.message(Command("ejercicio"))
 @router.message(F.text == "📝 Ejercicio")
-async def cmd_exercise(message: Message, state: FSMContext):
+async def cmd_exercise(message: Message, state: FSMContext, user_id_override: int | None = None):
     """Maneja el comando para empezar un nuevo ejercicio"""
     try:
         await state.clear()
-        user_id = message.from_user.id
+        user_id = user_id_override or message.from_user.id
+
+        allowed, used_today, daily_limit, _ = PremiumService.can_practice_today(user_id)
+        if not allowed:
+            kb = InlineKeyboardBuilder()
+            kb.button(text="🌟 Desbloquear práctica ilimitada", callback_data="premium:open")
+            await message.answer(
+                f"🎯 <b>¡Completaste tu meta diaria de {daily_limit} ejercicios!</b>\n\n"
+                f"Hoy ya practicaste <b>{used_today}/{daily_limit}</b> ejercicios del plan gratuito.\n"
+                "Vuelve mañana para seguir sumando a tu racha 🔥, o activa <b>Premium</b> "
+                "para practicar sin límites hoy mismo.",
+                parse_mode="HTML",
+                reply_markup=kb.as_markup(),
+            )
+            return
+
         user_level = UserService.get_user_level(user_id)
 
         exercise, level_used, message_type = await get_appropriate_exercise(user_id, user_level)
@@ -355,10 +423,11 @@ async def handle_reto_diario_button(message: Message, state: FSMContext):
 
 @router.message(Command("reto"))
 @router.callback_query(F.data == "daily_challenge")
-async def cmd_challenge(message: Message | CallbackQuery, state: FSMContext):
+async def cmd_challenge(message: Message | CallbackQuery, state: FSMContext, user_id_override: int | None = None):
     """Maneja el comando para empezar un reto diario"""
     try:
         await state.clear()
+        user_id = user_id_override or message.from_user.id
 
         if isinstance(message, CallbackQuery):
             await message.answer()
@@ -366,7 +435,6 @@ async def cmd_challenge(message: Message | CallbackQuery, state: FSMContext):
             if message.reply_markup:
                 await message.edit_reply_markup(reply_markup=None)
 
-        user_id = message.from_user.id
         user_level = UserService.get_user_level(user_id)
 
         # Obtener nivel superior para el reto
@@ -572,21 +640,17 @@ async def handle_exercise_answer(message: Message, state: FSMContext):
 
 @router.callback_query(F.data == "next_exercise")
 async def next_exercise(callback: CallbackQuery, state: FSMContext):
-    """Maneja el callback para siguiente ejercicio"""
+    """Maneja el callback para siguiente ejercicio sin borrar el mensaje anterior."""
     try:
         await callback.answer()
 
         try:
-            await callback.message.delete()
-        except Exception as e:
-            logger.warning(f"No se pudo eliminar el mensaje: {e}")
-            try:
-                await callback.message.edit_reply_markup(reply_markup=None)
-            except:
-                pass
+            await callback.message.edit_reply_markup(reply_markup=None)
+        except Exception:
+            pass
 
         await state.clear()
-        await cmd_exercise(callback.message, state)
+        await cmd_exercise(callback.message, state, user_id_override=callback.from_user.id)
 
     except Exception as e:
         logger.error(f"Error en next_exercise: {e}", exc_info=True)
@@ -599,21 +663,17 @@ async def next_exercise(callback: CallbackQuery, state: FSMContext):
 
 @router.callback_query(F.data == "new_challenge")
 async def new_challenge_callback(callback: CallbackQuery, state: FSMContext):
-    """Maneja el callback para nuevo reto"""
+    """Maneja el callback para nuevo reto sin borrar el mensaje anterior."""
     try:
         await callback.answer()
 
         try:
-            await callback.message.delete()
-        except Exception as e:
-            logger.warning(f"No se pudo eliminar el mensaje: {e}")
-            try:
-                await callback.message.edit_reply_markup(reply_markup=None)
-            except:
-                pass
+            await callback.message.edit_reply_markup(reply_markup=None)
+        except Exception:
+            pass
 
         await state.clear()
-        await cmd_challenge(callback.message, state)
+        await cmd_challenge(callback.message, state, user_id_override=callback.from_user.id)
 
     except Exception as e:
         logger.error(f"Error en new_challenge_callback: {e}", exc_info=True)
@@ -648,19 +708,16 @@ async def challenge_main_menu_callback(callback: CallbackQuery, state: FSMContex
 
 @router.callback_query(F.data == "retry_exercise")
 async def retry_exercise(callback: CallbackQuery, state: FSMContext):
-    """Maneja el callback para reintentar ejercicio"""
+    """Maneja el callback para reintentar ejercicio sin borrar el mensaje anterior."""
     try:
         await callback.answer()
 
         try:
-            await callback.message.delete()
-        except:
-            try:
-                await callback.message.edit_reply_markup(reply_markup=None)
-            except:
-                pass
+            await callback.message.edit_reply_markup(reply_markup=None)
+        except Exception:
+            pass
 
-        await cmd_exercise(callback.message, state)
+        await cmd_exercise(callback.message, state, user_id_override=callback.from_user.id)
 
     except Exception as e:
         logger.error(f"Error en retry_exercise: {e}", exc_info=True)

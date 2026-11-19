@@ -68,8 +68,13 @@ class DatabaseService:
             cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE")
             cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen TIMESTAMP")
             cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS reminder_hour SMALLINT")
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS timezone_offset SMALLINT DEFAULT 0")
             cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS referred_by BIGINT")
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_until TIMESTAMP")
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS streak_freezes SMALLINT DEFAULT 0")
             cursor.execute("UPDATE users SET is_active = TRUE WHERE is_active IS NULL")
+            cursor.execute("UPDATE users SET timezone_offset = 0 WHERE timezone_offset IS NULL")
+            cursor.execute("UPDATE users SET streak_freezes = 0 WHERE streak_freezes IS NULL")
 
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS ejercicios (
@@ -180,6 +185,18 @@ class DatabaseService:
                     completed BOOLEAN NOT NULL DEFAULT FALSE,
                     completed_at TIMESTAMP,
                     UNIQUE (assignment_id, student_id)
+                )
+            """)
+
+            # Pagos con Telegram Stars
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS payments (
+                    id SERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+                    product_code VARCHAR(40) NOT NULL,
+                    stars_amount INTEGER NOT NULL,
+                    telegram_charge_id VARCHAR(255) UNIQUE NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
             """)
 

@@ -31,10 +31,23 @@ def format_user_progress(stats: dict) -> str:
     empty = "░" * (20 - len(filled))
     progress_bar = f"{filled}{empty} {percentage}%"
 
+    from datetime import datetime
+
+    premium_until = stats.get("premium_until")
+    is_premium = bool(premium_until and premium_until > datetime.now())
+    streak_freezes = stats.get("streak_freezes", 0)
+
     lines = [
         "📈 <b>Tu Progreso</b>",
         "",
         f"🏅 Nivel actual: <b>{html.escape(level.capitalize())}</b>",
+    ]
+    if is_premium:
+        lines.append(f"🌟 Plan: <b>Premium</b> (hasta {premium_until.strftime('%Y-%m-%d')})")
+    if streak_freezes:
+        lines.append(f"❄️ Protectores de racha: <b>{streak_freezes}</b>")
+
+    lines.extend([
         f"✅ Ejercicios correctos: <b>{correct}</b> / {total_attempted} intentos",
         f"🎯 Precisión: <b>{accuracy}%</b>",
         f"🔥 Racha actual: <b>{streak}</b> {'día' if streak == 1 else 'días'}",
@@ -43,7 +56,7 @@ def format_user_progress(stats: dict) -> str:
         f"📚 Categorías practicadas: <b>{stats.get('categories_count', 0)}</b>",
         "",
         f"📊 Progreso del nivel:\n<code>{progress_bar}</code>",
-    ]
+    ])
 
     exercises_by_level = stats.get("exercises_by_level") or {}
     if exercises_by_level:
@@ -105,6 +118,38 @@ def _format_leaderboard(rows: list[dict], period: str) -> str:
     return "\n".join(lines)
 
 
+def format_rank_comparison(comp: dict) -> str:
+    """Formatea el percentil del estudiante (Top X%) y la comparación con el promedio de su nivel."""
+    rank = comp["rank"]
+    total = comp["total_users"]
+    top_pct = comp["top_percent"]
+    better_pct = comp["better_than_percent"]
+    level = html.escape(str(comp["level"]).capitalize())
+    user_ex = comp["user_exercises"]
+    avg_ex = comp["level_avg_exercises"]
+
+    if top_pct <= 1:
+        headline = "🔥 <b>¡Estás en el Top 1% de los mejores estudiantes!</b>"
+    elif top_pct <= 10:
+        headline = f"🌟 <b>¡Estás en el Top {top_pct}% de los mejores estudiantes!</b>"
+    else:
+        headline = f"📊 Estás en el <b>Top {top_pct}%</b> (superas al {better_pct}% de los estudiantes)."
+
+    if user_ex > avg_ex:
+        vs_avg = f"por encima del promedio ({avg_ex})"
+    elif user_ex == avg_ex:
+        vs_avg = f"en el promedio exacto ({avg_ex})"
+    else:
+        vs_avg = f"vs promedio de {avg_ex}"
+
+    return (
+        f"\n\n━━━━━━━━━━━━━━\n"
+        f"{headline}\n"
+        f"🏅 Tu posición global: <b>#{rank}</b> de {total}\n"
+        f"📚 En nivel <b>{level}</b>: <b>{user_ex}</b> aciertos ({vs_avg})"
+    )
+
+
 def _ranking_keyboard():
     builder = InlineKeyboardBuilder()
     builder.button(text="🔥 Top Semanal", callback_data="rank:weekly")
@@ -132,7 +177,15 @@ async def cmd_progress(message: Message, state: FSMContext):
         await message.answer("❌ No se encontraron datos de progreso. Envía /start para comenzar.")
         return
 
-    await message.answer(format_user_progress(stats), parse_mode="HTML")
+    text = format_user_progress(stats)
+    try:
+        comp = await asyncio.to_thread(LearningService.get_user_rank_comparison, user_id)
+        if comp:
+            text += format_rank_comparison(comp)
+    except Exception:
+        logger.debug("No se pudo cargar comparación de ranking para %s", user_id, exc_info=True)
+
+    await message.answer(text, parse_mode="HTML")
 
 
 @router.message(Command("logros"))
@@ -151,8 +204,12 @@ async def cmd_achievements(message: Message, state: FSMContext):
 async def cmd_ranking(message: Message, state: FSMContext):
     await state.clear()
     rows = await asyncio.to_thread(LearningService.get_leaderboard, "weekly", 10)
+    text = _format_leaderboard(rows, "weekly")
+    comp = await asyncio.to_thread(LearningService.get_user_rank_comparison, message.from_user.id)
+    if comp:
+        text += format_rank_comparison(comp)
     await message.answer(
-        _format_leaderboard(rows, "weekly"),
+        text,
         parse_mode="HTML",
         reply_markup=_ranking_keyboard(),
     )
@@ -167,6 +224,9 @@ async def cb_ranking_switch(callback: CallbackQuery):
     else:
         rows = await asyncio.to_thread(LearningService.get_leaderboard, action, 10)
         text = _format_leaderboard(rows, action)
+        comp = await asyncio.to_thread(LearningService.get_user_rank_comparison, callback.from_user.id)
+        if comp:
+            text += format_rank_comparison(comp)
 
     try:
         await callback.message.edit_text(text, parse_mode="HTML", reply_markup=_ranking_keyboard())
@@ -176,50 +236,139 @@ async def cb_ranking_switch(callback: CallbackQuery):
 
 
 # =========================
-# RECORDATORIO DIARIO
+# RECORDATORIO DIARIO Y ZONA HORARIA
 # =========================
 
-def _reminder_keyboard(current_hour: int | None):
+TIMEZONE_OPTIONS = [
+    (-6, "🇲🇽 UTC-6 (México/Centroamérica)"),
+    (-5, "🇨🇴 UTC-5 (Col/Perú/Cuba/EST)"),
+    (-4, "🇻🇪 UTC-4 (Ven/Chile/RD/Bolivia)"),
+    (-3, "🇦🇷 UTC-3 (Argentina/Uruguay)"),
+    (0, "🌍 UTC+0 (UTC / Canarias / UK)"),
+    (1, "🇪🇸 UTC+1 (España / Europa)"),
+    (2, "🇪🇸 UTC+2 (España verano / CEST)"),
+]
+
+
+def _format_utc_offset(offset: int) -> str:
+    return f"UTC+{offset}" if offset >= 0 else f"UTC{offset}"
+
+
+def _reminder_keyboard(current_hour: int | None, tz_offset: int):
     builder = InlineKeyboardBuilder()
     for h, label in [(8, "🌅 08:00"), (12, "☀️ 12:00"), (18, "🌇 18:00"), (20, "🌙 20:00"), (21, "✨ 21:00")]:
         mark = " ✅" if current_hour == h else ""
         builder.button(text=f"{label}{mark}", callback_data=f"rem:set:{h}")
+    builder.button(
+        text=f"🌍 Zona horaria ({_format_utc_offset(tz_offset)})",
+        callback_data="rem:tz_menu",
+    )
     builder.button(text="🔕 Desactivar recordatorio", callback_data="rem:off")
-    builder.adjust(2, 2, 1, 1)
+    builder.adjust(2, 2, 1, 1, 1)
     return builder.as_markup()
+
+
+def _timezone_keyboard(current_offset: int):
+    builder = InlineKeyboardBuilder()
+    for offset, label in TIMEZONE_OPTIONS:
+        mark = " ✅" if current_offset == offset else ""
+        builder.button(text=f"{label}{mark}", callback_data=f"rem:tz:{offset}")
+    builder.button(text="⬅️ Volver a recordatorio", callback_data="rem:back")
+    builder.adjust(1)
+    return builder.as_markup()
+
+
+def _format_reminder_text(current_hour: int | None, tz_offset: int) -> str:
+    status = f"<b>Activado a las {current_hour:02d}:00</b>" if current_hour is not None else "<b>Desactivado</b>"
+    return (
+        f"⏰ <b>Recordatorio Diario</b>\n\n"
+        f"Estado actual: {status}\n"
+        f"Zona horaria: <b>{_format_utc_offset(tz_offset)}</b>\n\n"
+        "Si lo activas, solo te avisaremos si ese día aún no has practicado (para proteger tu racha 🔥)."
+    )
 
 
 @router.message(Command("recordatorio"))
 @router.message(F.text == "⏰ Recordatorio")
 async def cmd_reminder(message: Message, state: FSMContext):
     await state.clear()
-    current = await asyncio.to_thread(LearningService.get_reminder_hour, message.from_user.id)
-    status = f"<b>Activado a las {current:02d}:00</b>" if current is not None else "<b>Desactivado</b>"
+    current, tz_offset = await asyncio.to_thread(LearningService.get_reminder_settings, message.from_user.id)
     await message.answer(
-        f"⏰ <b>Recordatorio Diario</b>\n\n"
-        f"Estado actual: {status}\n\n"
-        "Si lo activas, solo te avisaremos si ese día aún no has practicado (para proteger tu racha 🔥).",
+        _format_reminder_text(current, tz_offset),
         parse_mode="HTML",
-        reply_markup=_reminder_keyboard(current),
+        reply_markup=_reminder_keyboard(current, tz_offset),
     )
 
 
 @router.callback_query(F.data.startswith("rem:"))
 async def cb_reminder(callback: CallbackQuery):
     parts = callback.data.split(":")
-    if parts[1] == "off":
+    action = parts[1]
+    user_id = callback.from_user.id
+
+    if action == "tz_menu":
+        _, tz_offset = await asyncio.to_thread(LearningService.get_reminder_settings, user_id)
+        try:
+            await callback.message.edit_text(
+                "🌍 <b>Elige tu zona horaria</b>\n\n"
+                f"Actual: <b>{_format_utc_offset(tz_offset)}</b>\n"
+                "Usaremos esta zona horaria para enviarte el recordatorio a tu hora local.",
+                parse_mode="HTML",
+                reply_markup=_timezone_keyboard(tz_offset),
+            )
+        except Exception:
+            pass
+        await callback.answer()
+        return
+
+    if action == "tz":
+        new_offset = int(parts[2])
+        await asyncio.to_thread(LearningService.set_timezone_offset, user_id, new_offset)
+        current, tz_offset = await asyncio.to_thread(LearningService.get_reminder_settings, user_id)
+        try:
+            await callback.message.edit_text(
+                f"✅ Zona horaria actualizada a <b>{_format_utc_offset(tz_offset)}</b>.\n\n"
+                + _format_reminder_text(current, tz_offset),
+                parse_mode="HTML",
+                reply_markup=_reminder_keyboard(current, tz_offset),
+            )
+        except Exception:
+            pass
+        await callback.answer("Zona horaria guardada")
+        return
+
+    if action == "back":
+        current, tz_offset = await asyncio.to_thread(LearningService.get_reminder_settings, user_id)
+        try:
+            await callback.message.edit_text(
+                _format_reminder_text(current, tz_offset),
+                parse_mode="HTML",
+                reply_markup=_reminder_keyboard(current, tz_offset),
+            )
+        except Exception:
+            pass
+        await callback.answer()
+        return
+
+    if action == "off":
         new_hour = None
+        await asyncio.to_thread(LearningService.set_reminder_hour, user_id, new_hour)
+        _, tz_offset = await asyncio.to_thread(LearningService.get_reminder_settings, user_id)
         msg = "🔕 Recordatorio diario desactivado."
     else:
         new_hour = int(parts[2])
-        msg = f"⏰ Recordatorio activado para las <b>{new_hour:02d}:00</b> (hora del servidor)."
+        await asyncio.to_thread(LearningService.set_reminder_hour, user_id, new_hour)
+        _, tz_offset = await asyncio.to_thread(LearningService.get_reminder_settings, user_id)
+        msg = (
+            f"⏰ Recordatorio activado para las <b>{new_hour:02d}:00</b> "
+            f"(<b>{_format_utc_offset(tz_offset)}</b>)."
+        )
 
-    await asyncio.to_thread(LearningService.set_reminder_hour, callback.from_user.id, new_hour)
     try:
         await callback.message.edit_text(
-            f"{msg}\n\nPuedes cambiarlo cuando quieras desde /recordatorio.",
+            f"{msg}\n\nPuedes cambiar la hora o zona horaria cuando quieras desde /recordatorio.",
             parse_mode="HTML",
-            reply_markup=_reminder_keyboard(new_hour),
+            reply_markup=_reminder_keyboard(new_hour, tz_offset),
         )
     except Exception:
         pass

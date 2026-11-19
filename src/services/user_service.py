@@ -34,8 +34,11 @@ def calculate_consecutive_streak(practice_dates: Iterable[date], today: Optional
 
 class UserService:
     @staticmethod
-    def register_user(user_id: int, username: Optional[str], first_name: Optional[str] = None):
-        """Registra un nuevo usuario o actualiza sus datos básicos si ya existe."""
+    def register_user(user_id: int, username: Optional[str], first_name: Optional[str] = None) -> bool:
+        """Registra un nuevo usuario o actualiza sus datos básicos si ya existe.
+
+        Devuelve True si el usuario es nuevo, False si ya existía.
+        """
         with DatabaseService.get_cursor() as cursor:
             cursor.execute("""
                 INSERT INTO users (
@@ -49,8 +52,12 @@ class UserService:
                     first_name = COALESCE(EXCLUDED.first_name, users.first_name),
                     is_active = TRUE,
                     last_seen = CURRENT_TIMESTAMP
+                RETURNING (xmax = 0) AS is_new
             """, (user_id, username, first_name))
-            logger.info("Usuario registrado/actualizado: %s", user_id)
+            row = cursor.fetchone()
+            is_new = bool(row[0]) if row else False
+            logger.info("Usuario registrado/actualizado: %s (nuevo=%s)", user_id, is_new)
+            return is_new
 
     @staticmethod
     def touch_user(user_id: int, username: Optional[str] = None, first_name: Optional[str] = None):
@@ -70,7 +77,12 @@ class UserService:
         """Obtiene estadísticas reales y completas del usuario."""
         with DatabaseService.get_cursor() as cursor:
             cursor.execute("""
-                SELECT level, COALESCE(referrals, 0), COALESCE(challenge_score, 0)
+                SELECT
+                    level,
+                    COALESCE(referrals, 0),
+                    COALESCE(challenge_score, 0),
+                    premium_until,
+                    COALESCE(streak_freezes, 0)
                 FROM users
                 WHERE user_id = %s
             """, (user_id,))
@@ -78,7 +90,7 @@ class UserService:
             if not result:
                 return None
 
-            level, referrals, challenge_score = result
+            level, referrals, challenge_score, premium_until, streak_freezes = result
 
             # Resumen global de ejercicios en una sola consulta
             cursor.execute("""
@@ -143,6 +155,8 @@ class UserService:
                 "levels_count": levels_count,
                 "exercises_by_level": exercises_by_level,
                 "exercises_by_category": exercises_by_category,
+                "premium_until": premium_until,
+                "streak_freezes": int(streak_freezes or 0),
             }
 
     @staticmethod
