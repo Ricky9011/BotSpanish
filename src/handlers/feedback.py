@@ -12,7 +12,7 @@ from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import KeyboardButton, Message, ReplyKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
-from src.keyboards.main_menu import MainMenuKeyboard
+from src.keyboards.main_menu import MAIN_MENU_BUTTONS, MainMenuKeyboard
 from src.services.database import DatabaseService
 
 logger = logging.getLogger(__name__)
@@ -22,18 +22,7 @@ MAX_FEEDBACK_LEN = 2000
 COOLDOWN_SECONDS = 60
 CANCEL_FEEDBACK_TEXT = "❌ Cancelar opinión"
 
-MENU_BUTTON_TEXTS = {
-    "📝 Ejercicio",
-    "🏆 Reto Diario",
-    "📊 Progreso",
-    "📊 Mis estadísticas",
-    "🎖️ Mis Logros",
-    "⚙️ Cambiar Nivel",
-    "📚 Curiosidad",
-    "👥 Invitar Amigos",
-    "💎 Premium",
-    "💬 Enviar Opinión",
-}
+MENU_BUTTON_TEXTS = set(MAIN_MENU_BUTTONS) | {"📊 Mis estadísticas", "🎖️ Mis Logros", "💎 Premium"}
 
 # Diccionario en memoria para control de spam (Rate Limiting)
 _last_feedback: dict[int, float] = {}

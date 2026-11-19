@@ -67,6 +67,8 @@ class DatabaseService:
             cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
             cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE")
             cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen TIMESTAMP")
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS reminder_hour SMALLINT")
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS referred_by BIGINT")
             cursor.execute("UPDATE users SET is_active = TRUE WHERE is_active IS NULL")
 
             cursor.execute("""
@@ -118,6 +120,69 @@ class DatabaseService:
             """)
             cursor.execute("ALTER TABLE feedback ADD COLUMN IF NOT EXISTS is_read BOOLEAN DEFAULT FALSE")
 
+            # Duelos 1v1 entre amigos
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS duels (
+                    id SERIAL PRIMARY KEY,
+                    code VARCHAR(16) UNIQUE NOT NULL,
+                    creator_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+                    opponent_id BIGINT REFERENCES users(user_id) ON DELETE SET NULL,
+                    nivel VARCHAR(20) NOT NULL,
+                    exercise_ids INTEGER[] NOT NULL,
+                    creator_score INTEGER,
+                    opponent_score INTEGER,
+                    status VARCHAR(20) NOT NULL DEFAULT 'waiting',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    completed_at TIMESTAMP
+                )
+            """)
+
+            # Aulas virtuales (Modo Profesor)
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS classrooms (
+                    id SERIAL PRIMARY KEY,
+                    code VARCHAR(16) UNIQUE NOT NULL,
+                    name VARCHAR(120) NOT NULL,
+                    teacher_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS classroom_members (
+                    classroom_id INTEGER NOT NULL REFERENCES classrooms(id) ON DELETE CASCADE,
+                    student_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+                    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (classroom_id, student_id)
+                )
+            """)
+
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS assignments (
+                    id SERIAL PRIMARY KEY,
+                    classroom_id INTEGER NOT NULL REFERENCES classrooms(id) ON DELETE CASCADE,
+                    title VARCHAR(160) NOT NULL,
+                    nivel VARCHAR(20) NOT NULL,
+                    categoria VARCHAR(100),
+                    exercise_ids INTEGER[] NOT NULL,
+                    due_date TIMESTAMP,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS assignment_submissions (
+                    id SERIAL PRIMARY KEY,
+                    assignment_id INTEGER NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,
+                    student_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+                    correct_count INTEGER NOT NULL DEFAULT 0,
+                    total_count INTEGER NOT NULL DEFAULT 0,
+                    completed BOOLEAN NOT NULL DEFAULT FALSE,
+                    completed_at TIMESTAMP,
+                    UNIQUE (assignment_id, student_id)
+                )
+            """)
+
             cursor.execute(
                 "CREATE INDEX IF NOT EXISTS idx_user_ejercicios_user_id ON user_ejercicios(user_id)"
             )
@@ -126,6 +191,12 @@ class DatabaseService:
             )
             cursor.execute(
                 "CREATE INDEX IF NOT EXISTS idx_feedback_created_at ON feedback(created_at DESC)"
+            )
+            cursor.execute(
+                "CREATE INDEX IF NOT EXISTS idx_duels_code ON duels(code)"
+            )
+            cursor.execute(
+                "CREATE INDEX IF NOT EXISTS idx_classrooms_code ON classrooms(code)"
             )
         logger.info("Database schema verified successfully")
 

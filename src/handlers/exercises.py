@@ -11,6 +11,7 @@ from aiogram.utils.keyboard import ReplyKeyboardBuilder
 from src.keyboards.main_menu import MainMenuKeyboard
 from src.services.user_service import UserService
 from src.services.exercise_service import ExerciseService
+from src.services.learning_service import LearningService
 from src.keyboards.inline import result_keyboard, challenge_result_keyboard, retry_keyboard
 
 logger = logging.getLogger(__name__)
@@ -177,9 +178,11 @@ async def handle_correct_answer(
     is_challenge = user_data.get("is_challenge", False)
 
     if is_challenge:
+        points = max(1, 4 - attempts)  # 3 pts al primer intento, 2 al segundo, 1 al tercero
+        LearningService.add_challenge_points(user_id, points)
         challenge_level = user_data.get("challenge_level", "desconocido").upper()
         await message.answer(
-            f"✅ *¡Correcto\\!* \\+1 punto\n\n"
+            f"✅ *¡Correcto\\!* \\+{points} puntos\n\n"
             f"💡 *Explicación\\:* {explanation}\n\n"
             f"🏅 ¡Has superado un reto de nivel {escape_markdown_v2(challenge_level)}\\!",
             reply_markup=challenge_result_keyboard(),
@@ -415,6 +418,94 @@ async def cmd_challenge(message: Message | CallbackQuery, state: FSMContext):
             reply_markup=MainMenuKeyboard.main_menu(),
             parse_mode=None
         )
+
+
+@router.message(Command("repasar"))
+@router.message(F.text == "🔁 Repasar Errores")
+async def cmd_review_mistakes(message: Message, state: FSMContext):
+    """Permite practicar únicamente los ejercicios que el usuario falló anteriormente."""
+    await state.clear()
+    user_id = message.from_user.id
+    user_level = UserService.get_user_level(user_id)
+
+    exercise = LearningService.get_failed_exercise(user_id)
+    if not exercise:
+        await message.answer(
+            "🎉 ¡No tienes ejercicios fallados pendientes por repasar!\n"
+            "Sigue practicando con 📝 Ejercicio.",
+            reply_markup=MainMenuKeyboard.main_menu(),
+        )
+        return
+
+    exercise_data = exercise.to_dict()
+    await setup_exercise_state(state, exercise_data)
+    await send_exercise_message(
+        message,
+        exercise_data,
+        exercise_data["nivel"],
+        user_level,
+        is_challenge=False,
+    )
+
+
+@router.message(Command("categorias"))
+@router.message(F.text == "📚 Por Categoría")
+async def cmd_categories(message: Message, state: FSMContext):
+    """Muestra las categorías disponibles para el nivel del usuario."""
+    await state.clear()
+    user_id = message.from_user.id
+    user_level = UserService.get_user_level(user_id)
+    categories = LearningService.get_categories(user_level) or LearningService.get_categories()
+
+    if not categories:
+        await message.answer("ℹ️ No hay categorías disponibles por ahora.")
+        return
+
+    from aiogram.utils.keyboard import InlineKeyboardBuilder
+    builder = InlineKeyboardBuilder()
+    for cat, count in categories[:20]:
+        builder.button(text=f"📚 {cat} ({count})", callback_data=f"cat:pick:{cat[:45]}")
+    builder.adjust(2)
+
+    await message.answer(
+        f"📚 <b>Practica por Categoría</b> (nivel {user_level.capitalize()})\n\n"
+        "Elige el tema que quieres repasar:",
+        parse_mode="HTML",
+        reply_markup=builder.as_markup(),
+    )
+
+
+@router.callback_query(F.data.startswith("cat:pick:"))
+async def cb_pick_category(callback: CallbackQuery, state: FSMContext):
+    categoria = callback.data.split(":", maxsplit=2)[2]
+    user_id = callback.from_user.id
+    user_level = UserService.get_user_level(user_id)
+    await state.clear()
+
+    exercise = LearningService.get_exercise_by_category(user_id, user_level, categoria)
+    if not exercise:
+        await callback.answer("No hay ejercicios en esta categoría para tu nivel.", show_alert=True)
+        return
+
+    await callback.answer()
+    exercise_data = exercise.to_dict()
+    await setup_exercise_state(state, exercise_data)
+    await send_exercise_message(
+        callback.message,
+        exercise_data,
+        exercise_data["nivel"],
+        user_level,
+        is_challenge=False,
+    )
+
+
+@router.callback_query(F.data == "show_explanation")
+async def show_explanation_callback(callback: CallbackQuery):
+    """Maneja el botón '💡 Ver explicación' de resultados."""
+    await callback.answer(
+        "💡 La explicación aparece arriba en el mensaje del resultado. ¡Pulsa Siguiente para seguir practicando!",
+        show_alert=True,
+    )
 
 
 @router.message(F.text == "❌ Cancelar ejercicio")

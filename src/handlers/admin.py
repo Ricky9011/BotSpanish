@@ -31,6 +31,8 @@ class BroadcastStates(StatesGroup):
 class AdminStates(StatesGroup):
     waiting_user_search = State()
     waiting_user_reply = State()
+    waiting_new_curiosity = State()
+    waiting_new_exercise = State()
 
 
 AUDIENCE_LABELS = {
@@ -89,7 +91,9 @@ def _admin_menu_keyboard():
     builder.button(text="🔍 Buscar usuario", callback_data="admin:search_user")
     builder.button(text="📝 Opiniones", callback_data="admin:reviews:all:1")
     builder.button(text="📢 Mensaje global", callback_data="admin:broadcast")
-    builder.adjust(2, 2, 1)
+    builder.button(text="➕ Añadir curiosidad", callback_data="admin:add_curiosity")
+    builder.button(text="➕ Añadir ejercicio", callback_data="admin:add_exercise")
+    builder.adjust(2, 2, 1, 2)
     return builder.as_markup()
 
 
@@ -439,6 +443,8 @@ async def cb_search_user(callback: CallbackQuery, state: FSMContext):
 
 @router.message(Command("cancelar"), AdminStates.waiting_user_search)
 @router.message(Command("cancelar"), AdminStates.waiting_user_reply)
+@router.message(Command("cancelar"), AdminStates.waiting_new_curiosity)
+@router.message(Command("cancelar"), AdminStates.waiting_new_exercise)
 async def cancel_admin_state(message: Message, state: FSMContext):
     await state.clear()
     await message.answer("✅ Acción cancelada.", reply_markup=_admin_menu_keyboard())
@@ -892,6 +898,121 @@ async def confirm_broadcast(message: Message, state: FSMContext, bot: Bot):
         return
 
     await _execute_broadcast(message, state, bot)
+
+
+# =========================
+# AÑADIR CONTENIDO DESDE TELEGRAM
+# =========================
+
+@router.callback_query(F.data == "admin:add_curiosity")
+async def cb_add_curiosity(callback: CallbackQuery, state: FSMContext):
+    if not await _ensure_admin_callback(callback):
+        return
+    await state.set_state(AdminStates.waiting_new_curiosity)
+    await callback.message.answer(
+        "➕ <b>Nueva Curiosidad</b>\n\n"
+        "Envíala con el formato:\n"
+        "<code>Categoría | Texto de la curiosidad</code>\n\n"
+        "Ejemplo:\n"
+        "<code>Historia | La palabra 'ojalá' viene del árabe 'law šāʾ Allāh'.</code>\n\n"
+        "Envía /cancelar para abortar.",
+        parse_mode="HTML",
+    )
+    await callback.answer()
+
+
+@router.message(AdminStates.waiting_new_curiosity)
+async def process_new_curiosity(message: Message, state: FSMContext):
+    if not await _ensure_admin_message(message):
+        await state.clear()
+        return
+
+    raw = (message.text or "").strip()
+    if "|" not in raw:
+        await message.answer("⚠️ Usa el formato: Categoría | Texto de la curiosidad (o /cancelar).")
+        return
+
+    categoria, texto = [part.strip() for part in raw.split("|", maxsplit=1)]
+    if not categoria or not texto:
+        await message.answer("⚠️ Categoría y texto no pueden estar vacíos.")
+        return
+
+    await state.clear()
+    new_id = await asyncio.to_thread(DatabaseService.add_curiosity, categoria, texto)
+    await message.answer(
+        f"✅ Curiosidad <b>#{new_id}</b> guardada en <b>{html.escape(categoria)}</b>.",
+        parse_mode="HTML",
+        reply_markup=_admin_menu_keyboard(),
+    )
+
+
+@router.callback_query(F.data == "admin:add_exercise")
+async def cb_add_exercise(callback: CallbackQuery, state: FSMContext):
+    if not await _ensure_admin_callback(callback):
+        return
+    await state.set_state(AdminStates.waiting_new_exercise)
+    await callback.message.answer(
+        "➕ <b>Nuevo Ejercicio</b>\n\n"
+        "Envíalo con el formato (separado por <code>|</code>):\n"
+        "<code>nivel | categoria | pregunta | op1;op2;op3;op4 | indice_correcto(1-4) | explicacion</code>\n\n"
+        "Ejemplo:\n"
+        "<code>principiante | Gramática | Yo ___ español. | hablo;hablas;habla;hablan | 1 | Primera persona singular de hablar.</code>\n\n"
+        "Envía /cancelar para abortar.",
+        parse_mode="HTML",
+    )
+    await callback.answer()
+
+
+@router.message(AdminStates.waiting_new_exercise)
+async def process_new_exercise(message: Message, state: FSMContext):
+    if not await _ensure_admin_message(message):
+        await state.clear()
+        return
+
+    parts = [p.strip() for p in (message.text or "").split("|")]
+    if len(parts) < 5:
+        await message.answer(
+            "⚠️ Formato incompleto. Necesito al menos 5 campos separados por | (o /cancelar)."
+        )
+        return
+
+    nivel = parts[0].lower()
+    if nivel not in ("principiante", "intermedio", "avanzado"):
+        await message.answer("⚠️ El nivel debe ser: principiante, intermedio o avanzado.")
+        return
+
+    categoria = parts[1]
+    pregunta = parts[2]
+    opciones = [o.strip() for o in parts[3].split(";") if o.strip()]
+    if len(opciones) < 2:
+        await message.answer("⚠️ Incluye al menos 2 opciones separadas por punto y coma (;).")
+        return
+
+    try:
+        idx_1based = int(parts[4])
+        if idx_1based < 1 or idx_1based > len(opciones):
+            raise ValueError()
+    except ValueError:
+        await message.answer(f"⚠️ El índice correcto debe estar entre 1 y {len(opciones)}.")
+        return
+
+    explicacion = parts[5] if len(parts) >= 6 and parts[5] else None
+    await state.clear()
+
+    new_id = await asyncio.to_thread(
+        DatabaseService.add_exercise,
+        categoria,
+        nivel,
+        pregunta,
+        opciones,
+        idx_1based - 1,
+        explicacion,
+    )
+    await message.answer(
+        f"✅ Ejercicio <b>#{new_id}</b> añadido a <b>{html.escape(nivel)} / {html.escape(categoria)}</b>.",
+        parse_mode="HTML",
+        reply_markup=_admin_menu_keyboard(),
+    )
 
 
 # =========================
