@@ -55,10 +55,6 @@ async def main():
     logger.info("🚀 Bot híbrido iniciado")
     await dp.start_polling(bot, allowed_updates=["message", "callback_query"])
 
-    @dp.message()
-    async def unhandled_message(message: Message):
-        logger.info(f"Mensaje no manejado: {message.text}")
-
 
 if __name__ == "__main__":
     asyncio.run(main())

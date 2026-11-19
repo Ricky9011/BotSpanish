@@ -1,112 +1,163 @@
 # services/user_service.py
-from src.services.database import DatabaseService
-from typing import Dict, Any
+from datetime import date, timedelta
 import logging
+from typing import Any, Dict, Iterable, Optional
+
+from src.services.database import DatabaseService
 
 logger = logging.getLogger(__name__)
 
 
+def calculate_consecutive_streak(practice_dates: Iterable[date], today: Optional[date] = None) -> int:
+    """Calcula la racha real de días consecutivos con al menos un ejercicio correcto."""
+    unique_dates = sorted(set(practice_dates), reverse=True)
+    if not unique_dates:
+        return 0
+
+    reference_day = today or date.today()
+    latest = unique_dates[0]
+
+    # La racha sigue viva si practicó hoy o ayer
+    if latest < reference_day - timedelta(days=1):
+        return 0
+
+    streak = 0
+    expected = latest
+    for d in unique_dates:
+        if d == expected:
+            streak += 1
+            expected = expected - timedelta(days=1)
+        elif d < expected:
+            break
+    return streak
+
+
 class UserService:
     @staticmethod
-    def register_user(user_id: int, username: str):
-        """Registra un nuevo usuario - VERSIÓN CORREGIDA"""
+    def register_user(user_id: int, username: Optional[str], first_name: Optional[str] = None):
+        """Registra un nuevo usuario o actualiza sus datos básicos si ya existe."""
         with DatabaseService.get_cursor() as cursor:
-            # Verificar si el usuario ya existe
-            cursor.execute("SELECT user_id FROM users WHERE user_id = %s", (user_id,))
-            existing_user = cursor.fetchone()
-
-            if existing_user:
-                logger.info(f"Usuario {user_id} ya existe, omitiendo registro")
-                return
-
-            # Insertar usuario con columnas que SÍ existen
             cursor.execute("""
-                INSERT INTO users (user_id, username, level, exercises, referrals, challenge_score, streak_days, last_practice)
-                VALUES (%s, %s, 'principiante', 0, 0, 0, 0, NULL)
-            """, (user_id, username))
-            logger.info(f"Nuevo usuario registrado: {user_id}")
+                INSERT INTO users (
+                    user_id, username, first_name, level, exercises,
+                    referrals, challenge_score, streak_days, last_practice,
+                    is_active, last_seen
+                )
+                VALUES (%s, %s, %s, 'principiante', 0, 0, 0, 0, NULL, TRUE, CURRENT_TIMESTAMP)
+                ON CONFLICT (user_id) DO UPDATE SET
+                    username = COALESCE(EXCLUDED.username, users.username),
+                    first_name = COALESCE(EXCLUDED.first_name, users.first_name),
+                    is_active = TRUE,
+                    last_seen = CURRENT_TIMESTAMP
+            """, (user_id, username, first_name))
+            logger.info("Usuario registrado/actualizado: %s", user_id)
 
     @staticmethod
-    def get_user_stats(user_id: int) -> Dict[str, Any]:
-        """Obtiene estadísticas del usuario desde la tabla user_ejercicios"""
+    def touch_user(user_id: int, username: Optional[str] = None, first_name: Optional[str] = None):
+        """Actualiza last_seen, is_active y datos básicos de un usuario existente."""
         with DatabaseService.get_cursor() as cursor:
-            # Obtener nivel del usuario
-            cursor.execute("SELECT level FROM users WHERE user_id = %s", (user_id,))
+            cursor.execute("""
+                UPDATE users
+                SET username = COALESCE(%s, username),
+                    first_name = COALESCE(%s, first_name),
+                    is_active = TRUE,
+                    last_seen = CURRENT_TIMESTAMP
+                WHERE user_id = %s
+            """, (username, first_name, user_id))
+
+    @staticmethod
+    def get_user_stats(user_id: int) -> Optional[Dict[str, Any]]:
+        """Obtiene estadísticas reales y completas del usuario."""
+        with DatabaseService.get_cursor() as cursor:
+            cursor.execute("""
+                SELECT level, COALESCE(referrals, 0), COALESCE(challenge_score, 0)
+                FROM users
+                WHERE user_id = %s
+            """, (user_id,))
             result = cursor.fetchone()
             if not result:
                 return None
 
-            level = result[0]
+            level, referrals, challenge_score = result
 
-            # Contar ejercicios completados desde user_ejercicios
+            # Resumen global de ejercicios en una sola consulta
             cursor.execute("""
-                SELECT COUNT(*) 
-                FROM user_ejercicios 
-                WHERE user_id = %s AND is_correct = true
-            """, (user_id,))
-            exercises_completed = cursor.fetchone()[0]
-
-            # Obtener última práctica
-            cursor.execute("""
-                SELECT MAX(completed_at) 
-                FROM user_ejercicios 
+                SELECT
+                    COUNT(*) AS total_attempted,
+                    COUNT(CASE WHEN is_correct THEN 1 END) AS correct_count,
+                    COUNT(DISTINCT categoria) AS categories_count,
+                    COUNT(DISTINCT nivel) AS levels_count,
+                    MAX(completed_at) AS last_practice
+                FROM user_ejercicios
                 WHERE user_id = %s
             """, (user_id,))
-            last_practice_result = cursor.fetchone()
-            last_practice = last_practice_result[0] if last_practice_result[0] else None
+            summary = cursor.fetchone()
+            total_attempted = summary[0] or 0
+            exercises_completed = summary[1] or 0
+            categories_count = summary[2] or 0
+            levels_count = summary[3] or 0
+            last_practice = summary[4]
 
-            # Obtener estadísticas por nivel
+            accuracy = round((exercises_completed / total_attempted) * 100, 1) if total_attempted > 0 else 0.0
+
+            # Estadísticas por nivel (aciertos)
             cursor.execute("""
-                SELECT nivel, COUNT(*) 
-                FROM user_ejercicios 
+                SELECT nivel, COUNT(*)
+                FROM user_ejercicios
                 WHERE user_id = %s AND is_correct = true
                 GROUP BY nivel
             """, (user_id,))
             exercises_by_level = {row[0]: row[1] for row in cursor.fetchall()}
 
-            # Obtener estadísticas por categoría
+            # Estadísticas por categoría (aciertos, top primero)
             cursor.execute("""
-                SELECT categoria, COUNT(*) 
-                FROM user_ejercicios 
+                SELECT categoria, COUNT(*)
+                FROM user_ejercicios
                 WHERE user_id = %s AND is_correct = true
                 GROUP BY categoria
+                ORDER BY COUNT(*) DESC
             """, (user_id,))
             exercises_by_category = {row[0]: row[1] for row in cursor.fetchall()}
 
-            # Calcular racha (días consecutivos con al menos un ejercicio correcto)
+            # Racha consecutiva real de días con al menos un acierto
             cursor.execute("""
-                SELECT COUNT(DISTINCT DATE(completed_at))
-                FROM user_ejercicios 
-                WHERE user_id = %s 
-                AND is_correct = true
-                AND completed_at >= CURRENT_DATE - INTERVAL '7 days'
+                SELECT DISTINCT DATE(completed_at)
+                FROM user_ejercicios
+                WHERE user_id = %s AND is_correct = true
+                ORDER BY DATE(completed_at) DESC
             """, (user_id,))
-            streak_days = cursor.fetchone()[0]
+            practice_dates = [row[0] for row in cursor.fetchall() if row[0] is not None]
+            streak_days = calculate_consecutive_streak(practice_dates)
 
             return {
                 "level": level,
                 "exercises": exercises_completed,
+                "total_exercises": total_attempted,
+                "correct_exercises": exercises_completed,
+                "accuracy": accuracy,
                 "streak_days": streak_days,
-                "referrals": 0,  # Placeholder
-                "challenge_score": 0,  # Placeholder
+                "referrals": referrals,
+                "challenge_score": challenge_score,
                 "last_practice": last_practice,
+                "categories_count": categories_count,
+                "levels_count": levels_count,
                 "exercises_by_level": exercises_by_level,
-                "exercises_by_category": exercises_by_category
+                "exercises_by_category": exercises_by_category,
             }
 
     @staticmethod
     def set_user_level(user_id: int, level: str):
-        """Actualiza el nivel del usuario"""
+        """Actualiza el nivel del usuario."""
         with DatabaseService.get_cursor() as cursor:
             cursor.execute("""
-                UPDATE users 
-                SET level = %s 
+                UPDATE users
+                SET level = %s, last_seen = CURRENT_TIMESTAMP
                 WHERE user_id = %s
             """, (level, user_id))
 
     @staticmethod
     def get_user_level(user_id: int) -> str:
-        """Obtiene el nivel del usuario"""
+        """Obtiene el nivel del usuario."""
         with DatabaseService.get_cursor() as cursor:
             cursor.execute("SELECT level FROM users WHERE user_id = %s", (user_id,))
             result = cursor.fetchone()

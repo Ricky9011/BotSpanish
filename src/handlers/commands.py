@@ -12,9 +12,10 @@ router = Router(name="commands")
 async def cmd_start(message: Message):
     user_id = message.from_user.id
     username = message.from_user.username
+    first_name = message.from_user.first_name
 
-    # Registrar usuario
-    UserService.register_user(user_id, username)
+    # Registrar o actualizar usuario
+    UserService.register_user(user_id, username, first_name)
 
     # Mensaje de bienvenida
     welcome_text = (

@@ -72,32 +72,36 @@ class ExerciseService:
     @staticmethod
     def mark_exercise_completed(user_id: int, exercise_id: int, nivel: str,
                                 categoria: str, is_correct: bool, attempts: int) -> bool:
-        """Marca un ejercicio como completado usando UPSERT para evitar duplicados"""
+        """Marca un ejercicio como completado usando UPSERT y sincroniza contadores en users."""
         try:
             with DatabaseService.get_cursor() as cursor:
-                # Verificar si ya existe el registro
-                cursor.execute(
-                    "SELECT * FROM user_ejercicios WHERE user_id = %s AND exercise_id = %s",
-                    (user_id, exercise_id)
-                )
-                existing_record = cursor.fetchone()
+                cursor.execute("""
+                    INSERT INTO user_ejercicios (
+                        user_id, exercise_id, nivel, categoria, is_correct, attempts, completed_at
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, CURRENT_TIMESTAMP)
+                    ON CONFLICT (user_id, exercise_id) DO UPDATE SET
+                        is_correct = EXCLUDED.is_correct,
+                        attempts = EXCLUDED.attempts,
+                        nivel = EXCLUDED.nivel,
+                        categoria = EXCLUDED.categoria,
+                        completed_at = CURRENT_TIMESTAMP
+                """, (user_id, exercise_id, nivel, categoria, is_correct, attempts))
 
-                if existing_record:
-                    # Actualizar registro existente
-                    cursor.execute("""
-                        UPDATE user_ejercicios 
-                        SET is_correct = %s, attempts = %s, nivel = %s, categoria = %s, completed_at = CURRENT_TIMESTAMP
-                        WHERE user_id = %s AND exercise_id = %s
-                    """, (is_correct, attempts, nivel, categoria, user_id, exercise_id))
-                    logger.info(f"Actualizado ejercicio {exercise_id} para usuario {user_id}")
-                else:
-                    # Crear nuevo registro
-                    cursor.execute("""
-                        INSERT INTO user_ejercicios (user_id, exercise_id, nivel, categoria, is_correct, attempts, completed_at)
-                        VALUES (%s, %s, %s, %s, %s, %s, CURRENT_TIMESTAMP)
-                    """, (user_id, exercise_id, nivel, categoria, is_correct, attempts))
-                    logger.info(f"Marcado ejercicio {exercise_id} como completado para usuario {user_id}")
+                cursor.execute("""
+                    UPDATE users
+                    SET exercises = (
+                            SELECT COUNT(*)
+                            FROM user_ejercicios
+                            WHERE user_id = %s AND is_correct = TRUE
+                        ),
+                        last_practice = CURRENT_TIMESTAMP,
+                        last_seen = CURRENT_TIMESTAMP,
+                        is_active = TRUE
+                    WHERE user_id = %s
+                """, (user_id, user_id))
 
+                logger.info("Marcado ejercicio %s para usuario %s (correct=%s)", exercise_id, user_id, is_correct)
                 return True
 
         except Exception as e:

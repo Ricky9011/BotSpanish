@@ -20,6 +20,20 @@ def migrate_data():
 
     # Crear tablas si no existen
     cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            user_id BIGINT PRIMARY KEY,
+            username VARCHAR(255),
+            level VARCHAR(50) DEFAULT 'principiante',
+            exercises INTEGER DEFAULT 0,
+            referrals INTEGER DEFAULT 0,
+            challenge_score INTEGER DEFAULT 0,
+            streak_days INTEGER DEFAULT 0,
+            completed_exercises TEXT DEFAULT '',
+            last_practice TIMESTAMP
+        )
+    """)
+
+    cursor.execute("""
         CREATE TABLE IF NOT EXISTS ejercicios (
             id SERIAL PRIMARY KEY,
             categoria VARCHAR(100) NOT NULL,
@@ -40,6 +54,29 @@ def migrate_data():
             texto TEXT NOT NULL,
             activo BOOLEAN DEFAULT TRUE,
             fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS user_ejercicios (
+            id SERIAL PRIMARY KEY,
+            user_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+            exercise_id INTEGER NOT NULL REFERENCES ejercicios(id) ON DELETE CASCADE,
+            nivel VARCHAR(20) NOT NULL,
+            categoria VARCHAR(100) NOT NULL,
+            is_correct BOOLEAN NOT NULL,
+            attempts INTEGER NOT NULL DEFAULT 1,
+            completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE (user_id, exercise_id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS feedback (
+            id SERIAL PRIMARY KEY,
+            user_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+            message TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
 

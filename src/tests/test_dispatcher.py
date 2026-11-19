@@ -7,7 +7,7 @@ from src.handlers import curiosities_router, commands_router  # Import your rout
 
 @pytest.mark.asyncio
 async def test_message_routing():
-    bot = Bot(token="fake_token")
+    bot = Bot(token="123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11")
     dp = Dispatcher()
     # Include the routers you want to test
     dp.include_router(curiosities_router)

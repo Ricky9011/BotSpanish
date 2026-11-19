@@ -8,7 +8,6 @@ from src.models.curiosity import Curiosity
 
 class TestServices(unittest.TestCase):
     def setUp(self):
-        self.loop = asyncio.get_event_loop()
         DatabaseService._connection_pool = MagicMock()
 
     @patch("src.services.database.DatabaseService.get_cursor")

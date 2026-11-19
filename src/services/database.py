@@ -7,6 +7,8 @@ from src.models.curiosity import Curiosity
 from src.models.exercise import Exercise
 import logging
 
+logger = logging.getLogger(__name__)
+
 class DatabaseService:
     _connection_pool = None
 
@@ -20,18 +22,112 @@ class DatabaseService:
                 "user": os.getenv("DB_USER"),
                 "password": os.getenv("DB_PASSWORD")
             }
-            logging.info(f"Database parameters: {db_params}")
+            safe_db_params = {
+                key: value
+                for key, value in db_params.items()
+                if key != "password"
+            }
+            logger.info("Database parameters: %s", safe_db_params)
             if None in db_params.values():
-                raise ValueError(f"Missing database environment variables: {db_params}")
-            cls._connection_pool = pool.SimpleConnectionPool(
+                missing = [key for key, value in db_params.items() if value is None]
+                raise ValueError(f"Missing database environment variables: {missing}")
+            cls._connection_pool = pool.ThreadedConnectionPool(
                 minconn=1,
-                maxconn=10,
+                maxconn=15,
                 **db_params
             )
-            logging.info("Connection pool initialized successfully")
+            logger.info("Threaded connection pool initialized successfully")
+            cls.ensure_schema()
         except psycopg2.Error as e:
-            logging.error(f"Failed to initialize connection pool: {e}")
+            logger.error("Failed to initialize connection pool: %s", e)
             raise
+
+    @classmethod
+    def ensure_schema(cls):
+        """Asegura tablas y columnas de forma idempotente y no destructiva."""
+        with cls.get_cursor() as cursor:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    user_id BIGINT PRIMARY KEY,
+                    username VARCHAR(255),
+                    first_name VARCHAR(255),
+                    level VARCHAR(50) DEFAULT 'principiante',
+                    exercises INTEGER DEFAULT 0,
+                    referrals INTEGER DEFAULT 0,
+                    challenge_score INTEGER DEFAULT 0,
+                    streak_days INTEGER DEFAULT 0,
+                    completed_exercises TEXT DEFAULT '',
+                    last_practice TIMESTAMP,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    is_active BOOLEAN DEFAULT TRUE,
+                    last_seen TIMESTAMP
+                )
+            """)
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS first_name VARCHAR(255)")
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE")
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen TIMESTAMP")
+            cursor.execute("UPDATE users SET is_active = TRUE WHERE is_active IS NULL")
+
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS ejercicios (
+                    id SERIAL PRIMARY KEY,
+                    categoria VARCHAR(100) NOT NULL,
+                    nivel VARCHAR(20) NOT NULL,
+                    pregunta TEXT NOT NULL,
+                    opciones TEXT[] NOT NULL,
+                    respuesta_correcta INTEGER NOT NULL,
+                    explicacion TEXT,
+                    activo BOOLEAN DEFAULT TRUE,
+                    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS curiosidades (
+                    id SERIAL PRIMARY KEY,
+                    categoria VARCHAR(100) NOT NULL,
+                    texto TEXT NOT NULL,
+                    activo BOOLEAN DEFAULT TRUE,
+                    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS user_ejercicios (
+                    id SERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+                    exercise_id INTEGER NOT NULL REFERENCES ejercicios(id) ON DELETE CASCADE,
+                    nivel VARCHAR(20) NOT NULL,
+                    categoria VARCHAR(100) NOT NULL,
+                    is_correct BOOLEAN NOT NULL,
+                    attempts INTEGER NOT NULL DEFAULT 1,
+                    completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE (user_id, exercise_id)
+                )
+            """)
+
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS feedback (
+                    id SERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+                    message TEXT NOT NULL,
+                    is_read BOOLEAN DEFAULT FALSE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            cursor.execute("ALTER TABLE feedback ADD COLUMN IF NOT EXISTS is_read BOOLEAN DEFAULT FALSE")
+
+            cursor.execute(
+                "CREATE INDEX IF NOT EXISTS idx_user_ejercicios_user_id ON user_ejercicios(user_id)"
+            )
+            cursor.execute(
+                "CREATE INDEX IF NOT EXISTS idx_user_ejercicios_completed_at ON user_ejercicios(completed_at)"
+            )
+            cursor.execute(
+                "CREATE INDEX IF NOT EXISTS idx_feedback_created_at ON feedback(created_at DESC)"
+            )
+        logger.info("Database schema verified successfully")
 
     @classmethod
     @contextmanager

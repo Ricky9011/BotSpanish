@@ -44,9 +44,7 @@ def create_answer_keyboard(options: list) -> ReplyKeyboardMarkup:
     builder = ReplyKeyboardBuilder()
 
     for option in options:
-        # Escapar el texto del botón para evitar problemas
-        clean_option = escape_markdown_v2(option)
-        builder.add(KeyboardButton(text=clean_option))
+        builder.add(KeyboardButton(text=str(option)))
 
     builder.adjust(2)
     builder.row(KeyboardButton(text="❌ Cancelar ejercicio"))
@@ -589,7 +587,7 @@ async def show_progress_callback(callback: CallbackQuery):
         await callback.answer()
         user_id = callback.from_user.id
 
-        stats = ExerciseService.get_user_stats(user_id)
+        stats = UserService.get_user_stats(user_id)
 
         if not stats:
             await callback.message.answer(
@@ -598,26 +596,8 @@ async def show_progress_callback(callback: CallbackQuery):
             )
             return
 
-        progress_text = (
-            f"📊 **Tu Progreso**\n\n"
-            f"🏅 Nivel: {escape_markdown_v2(stats.get('level', 'No establecido'))}\n"
-            f"✅ Ejercicios completados: {stats.get('total_exercises', 0)}\n"
-            f"🎯 Respuestas correctas: {stats.get('correct_exercises', 0)}\n"
-            f"📚 Categorías diferentes: {stats.get('categories_count', 0)}\n"
-            f"🌟 Niveles practicados: {stats.get('levels_count', 0)}"
-        )
-
-        if stats.get('exercises_by_level'):
-            progress_text += "\n\n📈 **Por nivel:**"
-            for nivel, count in stats['exercises_by_level'].items():
-                progress_text += f"\n• {escape_markdown_v2(nivel)}: {count}"
-
-        if stats.get('exercises_by_category'):
-            progress_text += "\n\n📚 **Por categoría:**"
-            for categoria, count in stats['exercises_by_category'].items():
-                progress_text += f"\n• {escape_markdown_v2(categoria)}: {count}"
-
-        await callback.message.answer(progress_text, parse_mode="MarkdownV2")
+        from src.handlers.progress import format_user_progress
+        await callback.message.answer(format_user_progress(stats), parse_mode="HTML")
 
     except Exception as e:
         logger.error(f"Error en show_progress_callback: {e}", exc_info=True)
